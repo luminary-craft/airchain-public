@@ -2,6 +2,9 @@ import { defineConfig } from "vitest/config";
 import react from "@vitejs/plugin-react";
 import path from "path";
 
+// The weather wording tests expect US Central time, so they pass on a computer in any time zone.
+process.env.TZ = "America/Chicago";
+
 export default defineConfig({
     plugins: [react()],
     test: {
