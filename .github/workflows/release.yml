@@ -1,0 +1,43 @@
+# Builds the Windows installer and publishes it as a release when a version tag is pushed:
+#   git tag v0.3.7 && git push origin v0.3.7
+# The tag must match "version" in package.json. Installed copies and the download
+# link both follow the newest release, so pushing a tag is all a release takes.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Check that the tag matches the version
+        run: test "v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
+
+      - run: npm ci
+      - run: npx vitest run
+      - run: node scripts/fetch-whisper.cjs
+      - run: npx electron-vite build
+      - run: npx electron-builder --win --publish never
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          (cd release && sha256sum Airchain-Setup.exe)
+          gh release create "$GITHUB_REF_NAME" \
+            release/Airchain-Setup.exe release/Airchain-Setup.exe.blockmap release/latest.yml \
+            --title "Airchain ${GITHUB_REF_NAME#v}" --notes-file docs/RELEASE_NOTES.md
