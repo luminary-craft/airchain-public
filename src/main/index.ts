@@ -392,16 +392,14 @@ app.whenReady().then(() => {
   getConnection();
   if (app.isPackaged && isStubDatabase()) {
     const loadError = getDatabaseLoadError();
-    const detail = loadError?.message
-      ? `\n\nDetails: ${loadError.message}`
-      : "";
 
     dialog.showErrorBox(
-      "Database Setup Required",
-      `Airchain could not load its SQLite engine (better-sqlite3).\n\n` +
-        `This packaged build requires the native module to be available.\n\n` +
-        `Fix: Install Visual Studio Build Tools with Windows SDK, then run 'npm run rebuild'.` +
-        detail
+      "Airchain can't open its database",
+      `Airchain has to close. It has not deleted any shows or settings.\n\n` +
+        `Reason: ${loadError?.message ?? "unknown"}\n\n` +
+        `Restart the computer and try again. If that doesn't help, check that your antivirus or Windows Security isn't blocking Airchain, then run the installer again.\n\n` +
+        `If it keeps happening, report the reason above at github.com/luminary-craft/airchain-public/issues. ` +
+        `More detail is in ${path.join(app.getPath("userData"), "logs", "main.log")}`
     );
 
     // WHY: Quitting avoids running the engine against a partial persistence layer.

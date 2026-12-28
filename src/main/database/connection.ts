@@ -702,6 +702,8 @@ export const getConnection = (): DatabaseInterface => {
 
       return db;
     } catch (err) {
+      // The native part loads on first use, so a blocked or missing file lands here too.
+      loadError = err instanceof Error ? err : new Error(String(err));
       console.error("[Database] Failed to open database:", err);
     }
   }
@@ -737,7 +739,7 @@ export const isStubDatabase = (): boolean => {
 };
 
 /**
- * Returns any error that occurred loading the native module.
+ * Returns the error that kept the real database from loading or opening, if any.
  */
 export const getDatabaseLoadError = (): Error | null => {
   return loadError;

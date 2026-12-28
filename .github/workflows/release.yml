@@ -33,6 +33,10 @@ jobs:
       - run: npx electron-vite build
       - run: npx electron-builder --win --publish never
 
+      - name: Install it on this clean machine and check that it opens
+        shell: pwsh
+        run: ./scripts/test-install.ps1 -Installer release/Airchain-Setup.exe -HideVcRuntime
+
       - name: Publish the release
         env:
           GH_TOKEN: ${{ github.token }}
