@@ -1,0 +1,116 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+out/
+dist/
+build/
+
+# Speech-recognition runtime + model: fetched by scripts/fetch-whisper.cjs
+# (148 MB model exceeds GitHub's file limit; checksums are pinned in the script)
+resources/whisper/
+
+# Electron builder outputs
+release/
+*.exe
+*.dmg
+*.AppImage
+*.snap
+*.deb
+*.rpm
+
+# Environment and secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Database files
+*.sqlite
+*.sqlite3
+*.db
+
+# IDE and editor
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+
+# OS files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+
+# Runtime data
+pids/
+*.pid
+*.seed
+*.pid.lock
+
+# Test coverage
+coverage/
+.nyc_output/
+
+# Ad-hoc debug/test output dumps (belong in scratch space, not the repo)
+*-output*.txt
+component-debug.txt
+real-world-progress.txt
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.temp
+.cache/
+
+# Audio artifacts (generated/downloaded at runtime)
+*.wav
+*.mp3
+
+# TypeScript cache
+*.tsbuildinfo
+
+# Optional npm cache
+.npm/
+
+# Optional eslint cache
+.eslintcache
+
+# Vite cache
+.vite/
+
+# Electron Vite cache
+.electron-vite/
+
+# FFmpeg binaries (downloaded at runtime)
+ffmpeg-binaries/
+
+# Editor and AI-session files
+.claude/
+.superpowers/
+.cursor/
+test-temp/
+
+# Station automation logs
+iMedia Logs/
+*.OUT
+*.sel
+*.ERR

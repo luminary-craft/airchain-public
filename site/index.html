@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Airchain download</title>
+<meta name="claude:search" content="Download page for Airchain, free Windows software for radio stations that picks up syndicated show files, processes the audio and delivers it to the automation system on schedule. Visitors read what it does and what it needs, then download the installer. Dark graphite page styled like studio rack hardware with status lamps and an orange download button.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#e3e5e8,#121417);--band:light-dark(#d4d7db,#181b1f);--panel:light-dark(#f5f6f7,#1d2125);--rack:light-dark(#cfd3d8,#24292e);
+--ink:light-dark(#14171a,#ecebe7);--mute:light-dark(#4f565e,#a1a7ae);--line:light-dark(#b9bec5,#30363c);
+--org:#ff971a;--orgink:#1c1103;--grn:light-dark(#18924a,#3fd17a);--blu:light-dark(#1f6fd1,#5aaaff);--amb:light-dark(#9a6a00,#f3c44f);--red:light-dark(#c62d22,#ff6257)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{max-width:100%}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.05;margin:0}
+h1{font-size:clamp(44px,6vw,64px)}
+h2{font-size:clamp(32px,4vw,44px);margin-bottom:12px}
+h3{font-size:24px;font-weight:600}
+p{margin:0 0 12px;max-width:66ch}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.mute{color:var(--mute)}
+.small{font-size:14px}
+
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-block:10px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 26px/1 "Barlow Condensed",sans-serif}
+.brand img{width:34px;height:34px}
+nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+nav a{text-decoration:none;color:var(--mute);padding:10px;border-radius:2px;font-weight:500}
+nav a:hover,nav a:focus-visible{color:var(--ink)}
+a:focus-visible,.btn:focus-visible{outline:2px solid var(--org);outline-offset:2px}
+
+.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(min-width:900px){.hero{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
+.lead{font-size:clamp(18px,2vw,21px);margin-top:16px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:2px;text-decoration:none;font:600 20px/1 "Barlow Condensed",sans-serif;border:1px solid var(--line)}
+.btn.go{background:var(--org);color:var(--orgink);border-color:var(--org)}
+.btn.go:hover{filter:brightness(1.06)}
+.btn.ghost:hover{border-color:var(--ink)}
+.btn.soon{color:var(--mute);border-style:dashed}
+.meta{margin-top:12px}
+
+.rack{background:var(--rack);border:1px solid var(--line);border-radius:2px;padding:14px 14px 10px;position:relative}
+.rack::before,.rack::after{content:"";position:absolute;top:10px;width:9px;height:9px;border-radius:50%;background:var(--line)}
+.rack::before{left:10px}.rack::after{right:10px}
+.unit{background:var(--panel);border:1px solid var(--line);border-radius:2px;margin:0 10px}
+.strip{display:flex;justify-content:space-between;gap:8px;padding:8px 14px;border-bottom:1px solid var(--line);font:600 15px/1.2 "Barlow Condensed",sans-serif;color:var(--mute)}
+.row{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 14px;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.lamp{display:flex;align-items:center;gap:8px;font:600 15px/1 "Barlow Condensed",sans-serif}
+.lamp i{width:11px;height:11px;border-radius:50%;flex:none;background:currentColor;box-shadow:0 0 8px currentColor}
+.lamp.off i{background:transparent;border:1px solid var(--line);box-shadow:none}
+.l-grn{color:var(--grn)}.l-blu{color:var(--blu)}.l-amb{color:var(--amb)}.l-red{color:var(--red)}.l-wht{color:var(--ink)}
+.l-wht i{animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){.l-wht i{animation:none}}
+.show{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.show small{display:block;color:var(--mute);font-weight:400;font-size:13px;white-space:normal}
+.rd{font:500 14px/1.2 "IBM Plex Mono",monospace;color:var(--mute);text-align:right}
+.chain{display:flex;flex-wrap:wrap;gap:6px;margin:12px 10px 0}
+.chain span{font:500 13px/1 "IBM Plex Mono",monospace;padding:7px 9px;border:1px solid var(--line);border-radius:2px;background:var(--panel)}
+.chain b{font-weight:500;color:var(--org)}
+.sample{margin:10px 10px 0;font-size:13px;color:var(--mute)}
+
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:0;border:1px solid var(--line);border-radius:2px;background:var(--panel);margin-top:20px}
+.step{padding:18px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);position:relative}
+.step h3{display:flex;align-items:center;gap:8px}
+.step h3::after{content:"";flex:1;height:1px;background:var(--line)}
+.step p{font-size:15px;margin:8px 0 0}
+
+.feat{display:grid;grid-template-columns:minmax(0,1fr);border-top:1px solid var(--line);margin-top:20px}
+@media(min-width:760px){.feat{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px}}
+.feat div{padding:18px 0;border-bottom:1px solid var(--line)}
+.feat p{font-size:15px;margin:6px 0 0}
+
+.alt{background:var(--band)}
+.two{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+@media(min-width:860px){.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+ul.req{list-style:none;padding:0;margin:16px 0 0;border-top:1px solid var(--line)}
+ul.req li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+ul.req li b{font-family:"Barlow Condensed",sans-serif;font-size:18px;font-weight:600}
+@media(max-width:520px){ul.req li{grid-template-columns:minmax(0,1fr);gap:2px}}
+
+.free{border:1px solid var(--line);border-radius:2px;background:var(--panel);padding:clamp(20px,3vw,32px)}
+.free .big{font:700 clamp(40px,5vw,56px)/1 "Barlow Condensed",sans-serif;color:var(--org);margin-bottom:12px}
+.gift{margin-top:20px;padding-top:20px;border-top:1px solid var(--line)}
+
+details{border-bottom:1px solid var(--line);padding:4px 0}
+details:first-of-type{border-top:1px solid var(--line)}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;font-size:17px}
+summary:focus-visible{outline:2px solid var(--org);outline-offset:2px}
+details p{font-size:15px}
+
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;font-size:14px;color:var(--mute)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap band" style="padding-block:10px">
+    <a class="brand" href="#top"><img alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj4NCjwhLS0gU1ZHIGNyZWF0ZWQgd2l0aCBBcnJvdywgYnkgUXVpdmVyQUkgKGh0dHBzOi8vcXVpdmVyLmFpKSAtLT4NCiAgPHN0eWxlIHR5cGU9InRleHQvY3NzIj4uY2xzLTAge2ZpbGw6IzAwMTQzQzt9DQouY2xzLTEge2ZpbGw6I0ZGOTcxQTt9PC9zdHlsZT4NCiAgPHBhdGggY2xhc3M9ImNscy0wIiBkPSJtODAgMTAwaC02MGMtMTEgMC0yMC05LTIwLTIwdi02MGMwLTExIDktMjAgMjAtMjBoNjBjMTEgMCAyMCA5IDIwIDIwdjYwYzAgMTEtOSAyMC0yMCAyMHoiLz4NCiAgPHBhdGggY2xhc3M9ImNscy0xIiBkPSJtNTUuMSA2MS42Yy0xLjkgMC4yLTIuOC0xLjctMi0yLjggMS4xLTIuMSAxLjgtNC43IDEuOC03LjQgMC05LjEtNy4zLTE4LTE4LTE4LTIuNCAwLjMtMy4xLTMtMC41LTMuOSAxMS40LTAuOSAyMi40IDguNSAyMi40IDIxLjcgMCAzLjItMC44IDYuMi0yLjEgOS4yLTAuMyAwLjYtMC45IDEuMi0xLjYgMS4yeiIvPg0KICA8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Im04NC44IDQ4LjRjMCA1LjItMSAxMS41LTQuMSAxOC0xLjMgMi4yLTQuNCAxLjEtMy42LTEuNSAyLTMuOSAzLjctMTAuMSAzLjctMTYuMSAwLTQuOC0wLjgtMTAuNS0zLjQtMTUuOS00LjItOC40LTEyLjYtMTcuOC0yMy43LTIwLjMtMS44LTAuNS0zLjYtMS01LjgtMS4zLTEuNy0wLjItMi40LTMuMiAwLTMuOSAwLjMtMC4xIDcuNSAwLjIgMTQuMSAzLjYgMi45IDEuNCA2LjggNC4yIDguNiA1LjggMS44IDEuNyA0IDMuOSA0LjggNSAxLjkgMi40IDUuMiA3LjEgNi44IDExLjMgMS45IDQuNyAyLjcgMTAuMiAyLjYgMTUuM3oiLz4NCiAgPHBhdGggY2xhc3M9ImNscy0xIiBkPSJtNDEuNCAxOC4zYzIuMiAwIDIuOC0wLjEgNy43IDAuNSAyLjMgMC4xIDMuNCAyLjUgMi43IDQuNS0wLjEgMC42IDAuNCAxLjMgMS4xIDEuNSAxLjQgMC41IDMuMyAxLjggNC41IDIuNyAwLjQgMC4zIDAuNSAwLjggMC40IDAuOS0wLjMgMC41LTAuNSAxLjEtMC42IDEuNi0xIDAtMS40LTAuMy0xLjYtMC41LTAuNy0wLjUtMi43LTEuNy00LTIuMi0xLjYtMC43LTIuOS0yLjgtMi41LTQuOCAwLjMtMC43LTAuNC0xLTAuNC0wLjlsLTAuMyAxLjJjLTIuMS0wLjQtNC4zLTAuNy02LjgtMC42LTEuMyAwLjItMi4zLTAuNi0yLjItMi4xIDAuMS0xIDAuOS0xLjggMi0xLjh6Ii8+DQogIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0ibTUyLjYgMjIuMmMxLjMtMS4yIDMuNi0xLjggNS40LTAuNiAxLjYgMSAzLjYgMi41IDQuNSAzLjNzMS40IDIuMSAxLjQgMy41Yy0wLjEgMS4zLTEgMy41LTIuNCAyLjQtMC4zLTAuOSAwLjItMS4zLTAuNS0yIDAuMi0xLTAuNC0xLjgtMC42LTEuOS0xLjMtMS4xLTIuNC0yLTQuMi0yLjktMC4zLTAuMS0wLjktMC4yLTEuMyAwLjEtMC45IDAuOS0yLjggMC41LTIuNC0xLjNsMC4xLTAuNnoiLz4NCiAgPHBhdGggY2xhc3M9ImNscy0xIiBkPSJtNTguNyAyOC4zYzAuNyAwIDEuMSAwLjMgMS45IDEuM3YwLjRjLTAuNCAwLjkgMC4xIDEuNSAwLjQgMS45bDIuNCAzLjNjMC4zIDAuNyAwLjMgMC45IDAuMSAxLjEtMC41IDAuNS0wLjcgMS4xLTAuOSAxLjYtMS4xLTAuMS0xLjQtMC43LTEuNi0xbC0yLjQtMy4zYy0xLjUtMi0xLTQuNiAwLjEtNS4zeiIvPg0KICA8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Im02Ni41IDM4LjZjLTAuNyAwLjktMC41IDEuNC0wLjIgMi40bDEuMSAzLjl2MWMtMC45IDAuNC0xLjYgMS4zLTEuNyAxLjQtMC42LTAuMy0wLjktMC44LTEuMS0xLjRsLTEuNi00LjdjLTAuNi0yLjUgMC43LTQuNiAyLjQtNS40IDEuNS0wLjQgMi41IDEuNCAxLjEgMi44eiIvPg0KICA8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Im02Ni44IDI4LjljMC41IDAuMyAwLjcgMC41IDAuOCAwLjdsMS40IDJjMS40IDIuMyAyLjEgMy4xIDEuOSA1LjktMC41IDItMi4xIDQuMy00LjEgMy43bC0wLjMtMS4yYzAtMS43IDEuNy0xLjUgMS41LTMuNC0wLjEtMC44LTIuMy00LjItMy4xLTUuNC0wLjktMC40LTEtMS4yLTAuNi0xLjZsMC4yLTEuMWMxLjEgMC4xIDEuNSAwLjEgMi4zIDAuNHoiLz4NCiAgPHBhdGggY2xhc3M9ImNscy0xIiBkPSJtNjkuOCA0MS40IDAuOS0wLjZjMC4xLTAuNiAwLjItMC40IDAuMS0wLjRsLTAuMS0wLjJjMS4zLTAuMSAxLjggMS4xIDEuOSAxLjMgMC4zIDEgMC43IDIuOSAxLjEgNSAwLjUgMi45LTIuMSA1LjUtNCA1LjNsLTEtMC4zdi0wLjljMC4xLTIgMi4xLTEuNiAyLTMuM2wtMC4xLTEtMS4xLTAuMmMtMS41IDAuMi00LjEgMS4zLTQuNCA0LjFsLTAuMyA0LjdjMCAyLjUgMS44IDQuNSA0IDQuNCAyLjEgMCA0LjEtMS40IDQuMy0zLjZsMC4yLTIuMmMwLjEtMS0wLjctMi4xLTEtMmwtMS42IDAuOC0wLjMgMC42LTAuMiAyLjVjLTAuNCAxLjYtMi40IDEuNS0yLjUtMC4ybDAuNC00LjZjMC4xLTIgMi4xLTEuNiAyLTMuMmwtMC4xLTEiLz4NCiAgPHBhdGggY2xhc3M9ImNscy0xIiBkPSJtNjcgNTkuNWMxLjUgMC42IDIuNiAwLjYgNCAwLTAuOCAyLjMtMS41IDMuOC0yLjUgNS41LTEuNiAyLjEtNC42IDAuNC0zLjQtMiAwLjctMSAxLjMtMi4yIDEuOS0zLjV6Ii8+DQogIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0ibTQwLjIgNTEuNGMxLjQtMC45IDIuMi0yLjggMi4zLTQuNCAwLjEtMy4xLTIuNy02LjItNi4xLTYtMyAwLjEtNS44IDIuOC01LjcgNiAwIDIuMSAxLjQgMy43IDIuNCA0LjRsLTE0LjMgMzguNmMtMC4zIDEuNSAwLjcgMi4zIDEuNiAyLjNoMzJjMS4yIDAgMi0xLjEgMS40LTIuNWwtMTMuNi0zOC40em0zLjUgMTktNS00LjggMi42LTIuMyAyLjQgNy4xem0tNy43LTE3LjhoMS4zbDMgOC4xLTMuNiAzLjEtMy42LTMuMiAyLjktOHptLTQuMSAxMC43IDIuOCAyLjMtNS40IDUuMSAyLjYtNy40em0tNC41IDEzIDYuOSA0LjEtMTEuMiA3LjQgNC4zLTExLjV6bS0xLjcgMTIuOSAxMS03LjIgMTAuNiA3LjJoLTIxLjZ6bTExLTEwLjQtNy4zLTQuNSA3LjMtNi44IDcgNi44LTcgNC41em0yLjQgMS42IDYuNi00LjIgNCAxMS40LTEwLjYtNy4yeiIvPg0KPC9zdmc+">Airchain</a>
+    <nav aria-label="Sections">
+      <a href="#how">How it works</a>
+      <a href="#features">Features</a>
+      <a href="#requirements">Requirements</a>
+      <a href="#free">Free, as is</a>
+      <a href="#faq">Questions</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="band">
+  <div class="wrap hero">
+    <div>
+      <h1>Airchain</h1>
+      <p class="lead">Free Windows software for radio stations. It picks up your syndicated shows and promos, processes the audio, and delivers each file to your automation system in time for air.</p>
+      <div class="ctas">
+        <!-- Swap for a link once the first public release exists. -->
+        <span class="btn soon" id="dl">Download coming soon</span>
+        <a class="btn ghost" href="#how">See how it works</a>
+      </div>
+      <p class="meta small mute">For 64-bit Windows · Free to use, no account needed</p>
+    </div>
+
+    <div class="rack" role="img" aria-label="Airchain console showing today's shows: one released, one held for release, one promo waiting for a person, one missed, and one processing now">
+      <div class="unit">
+        <div class="strip"><span>Today</span><span class="mono" style="font-weight:500">Sat 06:12</span></div>
+        <div class="row"><span class="lamp l-grn"><i></i>Released</span><span class="show">Morning Program<small>Delivered to automation, loudness −23 LUFS</small></span><span class="rd">06:00</span></div>
+        <div class="row"><span class="lamp l-blu"><i></i>Held</span><span class="show">Weekend Countdown<small>Standing by, releases 30 min before air</small></span><span class="rd">09:30</span></div>
+        <div class="row"><span class="lamp l-wht"><i></i>Busy</span><span class="show">Weekly Interview<small>Processing: trim, EQ, compression, loudness</small></span><span class="rd">11:00</span></div>
+        <div class="row"><span class="lamp l-amb"><i></i>Attention</span><span class="show">Midday Feature promo<small>Tag mix held for a person to check</small></span><span class="rd">12:00</span></div>
+        <div class="row"><span class="lamp l-red"><i></i>Missed</span><span class="show">Evening Talk<small>Not on the FTP server by 05:00</small></span><span class="rd">18:00</span></div>
+      </div>
+      <div class="chain" aria-hidden="true"><span>FTP / folder</span><b>›</b><span>pattern</span><b>›</b><span>audio chain</span><b>›</b><span>BWF + CART</span><b>›</b><span>hold</span><b>›</b><span>automation</span></div>
+      <p class="sample">Sample data</p>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="how">
+  <div class="wrap">
+    <h2>One show, start to air</h2>
+    <p class="mute">Set up a profile for each show once. After that, Airchain runs on its own and tells you only when something needs you.</p>
+    <div class="steps">
+      <div class="step"><h3>Watch</h3><p>Watches local or network folders, or checks FTP and SFTP servers on a schedule you set.</p></div>
+      <div class="step"><h3>Recognise</h3><p>Finds the right file by its name and reads the airdate from it, with a visual pattern builder and live preview.</p></div>
+      <div class="step"><h3>Process</h3><p>Trim, EQ, compression and EBU R128 loudness, in the order you choose, through FFmpeg.</p></div>
+      <div class="step"><h3>Stamp</h3><p>Writes BWF and CART metadata into WAV files for automation systems that read it.</p></div>
+      <div class="step"><h3>Hold and release</h3><p>Keeps the finished file in a holding folder and releases it to your automation system at the right time before air.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="features">
+  <div class="wrap">
+    <h2>Everything a station needs around it</h2>
+    <div class="feat">
+      <div><h3>Promos and tags</h3><p>A second output for promos, with tag mixing. Every mix is checked automatically, including on-device speech recognition, and held for a person if a check fails. Profiles with a clean record can approve themselves.</p></div>
+      <div><h3>Operations at a glance</h3><p>Live activity, a week and month calendar of expected versus delivered episodes, a to-do list for missing shows and stuck files, and a diagnose panel that explains why an episode didn't make it.</p></div>
+      <div><h3>Weather recorder</h3><p>Pulls National Weather Service forecasts, writes a readable script, and records your voice takes with a waveform editor. United States only.</p></div>
+      <div><h3>Billing and reports</h3><p>Per-airing invoices as PDFs, proof-of-airing reports, and a music library for PRO reporting.</p></div>
+      <div><h3>Safe on an air machine</h3><p>FTP and SFTP passwords are encrypted with Windows. Errors arrive by email instead of blocking dialogs. Updates install only between 3 and 4 AM, and never just before a release is due.</p></div>
+      <div><h3>Easy to move</h3><p>Export every show profile to one file and import it on another machine. Passwords are never exported.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="requirements">
+  <div class="wrap two">
+    <div>
+      <h2>What you need</h2>
+      <p class="mute">The installer carries everything it uses, so there is nothing else to install first.</p>
+      <ul class="req">
+        <li><b>Computer</b><span>Windows 10 or 11, 64-bit. A machine that stays on is best.</span></li>
+        <li><b>Automation</b><span>Any system that picks up WAV or MP3 files from a folder.</span></li>
+        <li><b>Included</b><span>FFmpeg, the database engine and the speech models.</span></li>
+        <li><b>Weather</b><span>Uses the US National Weather Service, so the weather recorder works in the United States only. Choose your location in its settings first.</span></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Installing</h2>
+      <ul class="req">
+        <li><b>Run the installer</b><span>Download it and run it. You can choose where it installs.</span></li>
+        <li><b>Windows warning</b><span>The installer isn't signed, so Windows may say it protected your PC. Choose More info, then Run anyway.</span></li>
+        <li><b>First launch</b><span>Airchain creates its database and settings in your Windows user profile.</span></li>
+        <li><b>Set up shows</b><span>Add a profile for each show, or import profiles exported from another install.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="free">
+  <div class="wrap two">
+    <div class="free">
+      <div class="big">Free</div>
+      <p>Airchain is free to download, use and share with other stations. There is no account, no trial and no fee.</p>
+      <p>It comes as is, with no warranty and no promise of support. It was built for one station's daily work, so your setup may differ: try it on a spare machine before you put it on air.</p>
+      <p class="small mute">License: to be announced with the first release</p>
+    </div>
+    <div>
+      <h2>Helping with upkeep</h2>
+      <p>If Airchain saves your station time and you'd like to help keep it current, a gift toward upkeep is welcome. It is never expected, and the software stays free either way.</p>
+      <div class="gift">
+        <!-- Swap for the real gift link. -->
+        <span class="btn soon" id="give">Gift link coming soon</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="faq">
+  <div class="wrap">
+    <h2>Questions</h2>
+    <details><summary>Is it really free?</summary><p>Yes. Download it, use it at your station, and pass it on. Gifts toward upkeep are welcome but never required.</p></details>
+    <details><summary>Will it work with my automation system?</summary><p>If your system picks up audio files from a folder, Airchain can deliver to it. BWF and CART metadata is written into WAV files for systems that read it; MP3 output gets no broadcast metadata.</p></details>
+    <details><summary>Does it update itself?</summary><p>Yes. It downloads updates quietly and installs them only between 3 and 4 AM, and only when no release is due in the next 30 minutes.</p></details>
+    <details><summary>Does it send my data anywhere?</summary><p>No. It connects only to the FTP and SFTP servers and email server you set up, to the National Weather Service and the OpenStreetMap map if you use the weather recorder, and to GitHub to check for updates.</p></details>
+    <details><summary>Can I get help setting it up?</summary><p>Support isn't promised, since Airchain comes as is. You can still get in touch through Luminary Craft Digital.</p></details>
+    <details><summary>Can two computers share the work?</summary><p>Not yet. Every install works on its own with its own database, so two installs watching the same sources will both deliver. Run one install per set of shows.</p></details>
+  </div>
+</section>
+</main>
+
+<footer class="band" style="padding-block:24px">
+  <div class="wrap">
+    <span>Airchain is made by <a href="https://luminarycraftdigital.com">Luminary Craft Digital</a>.</span>
+    <span>Free software, provided as is.</span>
+  </div>
+</footer>
+
+</body>
+</html>

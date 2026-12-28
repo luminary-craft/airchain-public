@@ -1,0 +1,1044 @@
+<!doctype html>
+<!-- Dark by default: this map is read alongside an editor, and a full-bleed
+     light canvas next to a dark IDE is the jarring one. The Theme button
+     flips it and the choice is remembered. -->
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Airchain — Architecture Map</title>
+<style>
+/* ---------------------------------------------------------------------------
+   Palette. Colour does only two jobs here.
+
+   Lanes are NOT colour-coded: a swimlane's identity is already carried by its
+   position and its group header, so spending eight categorical hues on it would
+   be redundant encoding — and eight hues cannot clear the all-pairs CVD floors
+   anyway. Lanes get neutral tints instead.
+
+   The validated categorical hues go to edge KIND, which has no positional
+   encoding. Three hues, checked all-pairs in both modes (worst CVD dE 9.2 light
+   / 9.4 dark, normal-vision 24.0 / 20.9). Dash patterns duplicate the encoding
+   so the distinction survives without colour at all.
+
+   Node flags use the reserved status palette and always ship a text badge.
+--------------------------------------------------------------------------- */
+:root {
+  color-scheme: light;
+  --surface:        #fcfcfb;
+  --plane:          #f9f9f7;
+  --ink:            #0b0b0b;
+  --ink-2:          #52514e;
+  --ink-muted:      #898781;
+  --hairline:       #e1e0d9;
+  --rule:           #c3c2b7;
+  --ring:           rgba(11,11,11,0.10);
+
+  --lane-tint:      rgba(11,11,11,0.022);
+  --lane-tint-2:    rgba(11,11,11,0.045);
+  --node-fill:      #ffffff;
+  --node-stroke:    #d9d8d1;
+
+  --edge-imports:   #b4b2a9;
+  --edge-ipc:       #2a78d6;
+  --edge-io:        #eb6834;
+  --edge-spawns:    #1baf7a;
+
+  --status-warning: #fab219;
+  --status-serious: #ec835a;
+
+  --accent:         #2a78d6;
+  --sel-fill:       #eaf2fd;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --surface:      #1a1a19;
+    --plane:        #0d0d0d;
+    --ink:          #ffffff;
+    --ink-2:        #c3c2b7;
+    --ink-muted:    #898781;
+    --hairline:     #2c2c2a;
+    --rule:         #383835;
+    --ring:         rgba(255,255,255,0.10);
+
+    --lane-tint:    rgba(255,255,255,0.030);
+    --lane-tint-2:  rgba(255,255,255,0.055);
+    --node-fill:    #232322;
+    --node-stroke:  #3a3a37;
+
+    --edge-imports: #6e6d66;
+    --edge-ipc:     #3987e5;
+    --edge-io:      #d95926;
+    --edge-spawns:  #199e70;
+
+    --accent:       #3987e5;
+    --sel-fill:     #16304d;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --surface:      #1a1a19;
+  --plane:        #0d0d0d;
+  --ink:          #ffffff;
+  --ink-2:        #c3c2b7;
+  --ink-muted:    #898781;
+  --hairline:     #2c2c2a;
+  --rule:         #383835;
+  --ring:         rgba(255,255,255,0.10);
+  --lane-tint:    rgba(255,255,255,0.030);
+  --lane-tint-2:  rgba(255,255,255,0.055);
+  --node-fill:    #232322;
+  --node-stroke:  #3a3a37;
+  --edge-imports: #6e6d66;
+  --edge-ipc:     #3987e5;
+  --edge-io:      #d95926;
+  --edge-spawns:  #199e70;
+  --accent:       #3987e5;
+  --sel-fill:     #16304d;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  background: var(--plane);
+  color: var(--ink);
+  font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+  overflow: hidden;
+}
+
+/* ----------------------------- shell ------------------------------------ */
+#shell { display: flex; flex-direction: column; height: 100vh; }
+
+header {
+  display: flex; align-items: center; gap: 16px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--hairline);
+  background: var(--surface);
+  flex: 0 0 auto;
+}
+header h1 {
+  margin: 0; font-size: 15px; font-weight: 600; letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+header .sub { color: var(--ink-muted); font-size: 12px; white-space: nowrap; }
+header .spacer { flex: 1 1 auto; }
+
+.control {
+  font: inherit; font-size: 13px;
+  padding: 5px 10px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+}
+.control:hover { border-color: var(--ink-muted); }
+#search { cursor: text; min-width: 180px; }
+#search::placeholder { color: var(--ink-muted); }
+
+#banner {
+  display: none;
+  padding: 10px 16px;
+  background: var(--status-serious);
+  color: #1a1a19;
+  font-size: 13px; font-weight: 500;
+}
+#banner.show { display: block; }
+
+main {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+/* ----------------------------- canvas ----------------------------------- */
+#canvas-wrap {
+  position: relative;
+  overflow: hidden;
+  background: var(--plane);
+  cursor: grab;
+}
+#canvas-wrap.panning { cursor: grabbing; }
+svg { display: block; width: 100%; height: 100%; }
+
+.lane-band { fill: var(--lane-tint); }
+.lane-band.alt { fill: var(--lane-tint-2); }
+.lane-label {
+  fill: var(--ink-muted); font-size: 11px; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  pointer-events: none;
+}
+
+.group-box {
+  fill: none; stroke: var(--rule); stroke-width: 1;
+  rx: 10; ry: 10;
+}
+.group-head {
+  fill: var(--ink-2); font-size: 11px; font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.group-toggle { cursor: pointer; }
+.group-toggle:hover .group-head { fill: var(--ink); }
+.group-count { fill: var(--ink-muted); font-size: 10px; }
+
+/* Edges. Kind is encoded twice — hue AND dash — so the distinction survives
+   without colour vision. imports is neutral: it is 88% of edges and is the
+   unmarked default, not a category competing for attention. */
+.edge { fill: none; stroke-linecap: round; pointer-events: none; }
+.edge.imports { stroke: var(--edge-imports); stroke-width: 1;   opacity: 0.30; }
+.edge.ipc     { stroke: var(--edge-ipc);     stroke-width: 1.5; opacity: 0.55; stroke-dasharray: 5 4; }
+.edge.io      { stroke: var(--edge-io);      stroke-width: 1.5; opacity: 0.65; }
+.edge.spawns  { stroke: var(--edge-spawns);  stroke-width: 1.5; opacity: 0.65; stroke-dasharray: 1.5 3.5; }
+
+.node-box {
+  fill: var(--node-fill); stroke: var(--node-stroke); stroke-width: 1;
+  rx: 6; ry: 6;
+}
+.node { cursor: pointer; }
+.node:hover .node-box { stroke: var(--accent); stroke-width: 1.5; }
+.node-label {
+  fill: var(--ink); font-size: 11.5px; font-weight: 500;
+  pointer-events: none;
+}
+.node-meta { fill: var(--ink-muted); font-size: 9.5px; pointer-events: none; }
+
+/* Flag stripe on the node's left edge. Always paired with a text badge in the
+   tooltip and detail panel — colour never carries the meaning alone. */
+.flag { pointer-events: none; }
+.flag.deprecated { fill: var(--status-warning); }
+.flag.unused     { fill: var(--status-serious); }
+.flag.testOnly   { fill: var(--ink-muted); }
+
+/* --- dimming / highlight states --- */
+.dimmed          { opacity: 0.10; }
+.edge.dimmed     { opacity: 0.05; }
+.node.selected .node-box { stroke: var(--accent); stroke-width: 2; fill: var(--sel-fill); }
+.node.neighbor .node-box { stroke: var(--accent); stroke-width: 1.5; }
+.edge.active     { opacity: 1; stroke-width: 2.5; }
+.node.in-flow .node-box { stroke: var(--accent); stroke-width: 2; fill: var(--sel-fill); }
+
+.step-badge circle { fill: var(--accent); }
+.step-badge text   { fill: #fff; font-size: 10px; font-weight: 700; text-anchor: middle; }
+
+/* The narrative path of a flow, step 1 → step n. Deliberately styled unlike any
+   edge kind: consecutive steps do not always have a static import between them
+   (a queue hand-off, a timer firing, an operator acting), and drawing this as an
+   edge would assert a dependency that isn't in the code. Real edges along the
+   route still light up underneath in their own kind colour. */
+.flow-path {
+  fill: none; stroke: var(--accent); stroke-width: 2.5;
+  stroke-dasharray: 9 6; opacity: 0.45; stroke-linecap: round;
+  pointer-events: none;
+}
+
+/* ----------------------------- panel ------------------------------------ */
+#panel {
+  border-left: 1px solid var(--hairline);
+  background: var(--surface);
+  overflow-y: auto;
+  min-height: 0;
+}
+.panel-section { padding: 14px 16px; border-bottom: 1px solid var(--hairline); }
+.panel-section h2 {
+  margin: 0 0 10px; font-size: 11px; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-muted);
+}
+
+.flow {
+  padding: 9px 10px; margin-bottom: 5px;
+  border: 1px solid var(--hairline); border-radius: 7px;
+  cursor: pointer; background: transparent;
+  width: 100%; text-align: left; font: inherit; color: inherit;
+  display: block;
+}
+.flow:hover { border-color: var(--rule); background: var(--plane); }
+.flow.active { border-color: var(--accent); background: var(--sel-fill); }
+.flow .name { font-weight: 600; font-size: 13px; }
+.flow .desc { color: var(--ink-2); font-size: 12px; margin-top: 2px; }
+
+ol.steps { margin: 10px 0 0; padding: 0; list-style: none; counter-reset: s; }
+ol.steps li {
+  counter-increment: s;
+  position: relative;
+  padding: 6px 0 6px 28px;
+  border-top: 1px solid var(--hairline);
+  cursor: pointer;
+  font-size: 12.5px;
+}
+ol.steps li::before {
+  content: counter(s);
+  position: absolute; left: 0; top: 7px;
+  width: 19px; height: 19px; border-radius: 50%;
+  background: var(--accent); color: #fff;
+  font-size: 10px; font-weight: 700;
+  display: grid; place-items: center;
+}
+ol.steps li:hover { background: var(--plane); }
+ol.steps li.focused { background: var(--sel-fill); }
+ol.steps .sname { font-weight: 600; }
+ol.steps .snote { color: var(--ink-2); display: block; margin-top: 1px; }
+
+.detail-file {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11.5px; color: var(--ink-2);
+  word-break: break-all; margin: 0 0 8px;
+}
+.detail-desc { margin: 0 0 10px; font-size: 13px; }
+.chips { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
+.chip {
+  font-size: 10.5px; padding: 2px 7px; border-radius: 999px;
+  border: 1px solid var(--rule); color: var(--ink-2);
+}
+.chip.warn     { border-color: var(--status-warning); color: var(--ink); }
+.chip.serious  { border-color: var(--status-serious); color: var(--ink); }
+.rel { margin: 0; padding: 0; list-style: none; font-size: 12.5px; }
+.rel li { padding: 3px 0; border-top: 1px solid var(--hairline); cursor: pointer; }
+.rel li:hover { color: var(--accent); }
+.rel .empty { color: var(--ink-muted); cursor: default; }
+
+.legend { display: grid; gap: 6px; font-size: 12px; }
+.legend div { display: flex; align-items: center; gap: 8px; }
+.legend svg { width: 26px; height: 8px; flex: 0 0 auto; }
+.legend .sw { width: 10px; height: 10px; border-radius: 2px; flex: 0 0 auto; }
+
+/* ----------------------------- tooltip ---------------------------------- */
+#tooltip {
+  position: fixed; z-index: 50; pointer-events: none;
+  display: none; max-width: 320px;
+  padding: 9px 11px;
+  background: var(--surface);
+  border: 1px solid var(--rule); border-radius: 8px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.16);
+  font-size: 12.5px;
+}
+#tooltip.show { display: block; }
+#tooltip .t-name { font-weight: 600; margin-bottom: 2px; }
+#tooltip .t-file {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px; color: var(--ink-muted); word-break: break-all;
+  margin-bottom: 5px;
+}
+#tooltip .t-desc { color: var(--ink-2); }
+#tooltip .t-stats { margin-top: 6px; color: var(--ink-muted); font-size: 11px; }
+
+/* ----------------------------- responsive -------------------------------- */
+@media (max-width: 900px) {
+  main { grid-template-columns: 1fr; grid-template-rows: 1fr auto; }
+  #panel {
+    border-left: none; border-top: 1px solid var(--hairline);
+    max-height: 45vh;
+  }
+  header { flex-wrap: wrap; gap: 8px; }
+  header .sub { display: none; }
+}
+</style>
+</head>
+<body>
+<div id="shell">
+  <header>
+    <h1>Airchain — Architecture Map</h1>
+    <span class="sub" id="counts"></span>
+    <span class="spacer"></span>
+    <input id="search" class="control" type="search" placeholder="Filter modules…" aria-label="Filter modules">
+    <button id="btn-collapse" class="control">Collapse all</button>
+    <button id="btn-fit" class="control">Fit</button>
+    <button id="btn-theme" class="control">Theme</button>
+  </header>
+
+  <div id="banner" role="alert"></div>
+
+  <main>
+    <div id="canvas-wrap">
+      <svg id="canvas" role="img" aria-label="Module architecture diagram">
+        <g id="viewport">
+          <g id="layer-lanes"></g>
+          <g id="layer-groups"></g>
+          <g id="layer-edges"></g>
+          <g id="layer-flowpath"></g>
+          <g id="layer-nodes"></g>
+          <g id="layer-badges"></g>
+        </g>
+      </svg>
+    </div>
+
+    <aside id="panel">
+      <div class="panel-section" id="detail-section" hidden>
+        <h2>Component</h2>
+        <div id="detail"></div>
+      </div>
+
+      <div class="panel-section">
+        <h2>Flows</h2>
+        <div id="flows"></div>
+      </div>
+
+      <div class="panel-section">
+        <h2>Legend</h2>
+        <div class="legend">
+          <div><svg viewBox="0 0 26 8"><line x1="0" y1="4" x2="26" y2="4" stroke="var(--edge-imports)" stroke-width="1"/></svg> static import</div>
+          <div><svg viewBox="0 0 26 8"><line x1="0" y1="4" x2="26" y2="4" stroke="var(--edge-ipc)" stroke-width="1.5" stroke-dasharray="5 4"/></svg> IPC (crosses contextBridge)</div>
+          <div><svg viewBox="0 0 26 8"><line x1="0" y1="4" x2="26" y2="4" stroke="var(--edge-io)" stroke-width="1.5"/></svg> file / network I/O</div>
+          <div><svg viewBox="0 0 26 8"><line x1="0" y1="4" x2="26" y2="4" stroke="var(--edge-spawns)" stroke-width="1.5" stroke-dasharray="1.5 3.5"/></svg> spawns process</div>
+          <div><svg viewBox="0 0 26 8"><line x1="0" y1="4" x2="26" y2="4" stroke="var(--accent)" stroke-width="2.5" stroke-dasharray="9 6" opacity="0.45"/></svg> flow route (order, not a dependency)</div>
+          <div><span class="sw" style="background:var(--status-warning)"></span> deprecated shim</div>
+          <div><span class="sw" style="background:var(--status-serious)"></span> no importers (dead)</div>
+          <div><span class="sw" style="background:var(--ink-muted)"></span> test-only</div>
+        </div>
+      </div>
+
+      <div class="panel-section">
+        <h2>How to read it</h2>
+        <p style="margin:0;font-size:12.5px;color:var(--ink-2)">
+          The audio pipeline runs left to right; user actions run top to bottom.
+          Click a module to see its dependencies, a flow to trace a runtime path,
+          or a group header to collapse it.
+          A flow stays active while you pan, zoom, and click around —
+          <kbd>Esc</kbd> or re-clicking the flow is what ends it.
+          <kbd>↑</kbd><kbd>↓</kbd> step through it.
+        </p>
+      </div>
+    </aside>
+  </main>
+</div>
+
+<div id="tooltip" role="tooltip"></div>
+
+<script type="application/json" id="graph-data">__GRAPH_JSON__</script>
+<script>
+(function () {
+  "use strict";
+
+  const GRAPH = JSON.parse(document.getElementById("graph-data").textContent);
+  const { nodeSize, groupChrome, lanes } = GRAPH.meta;
+
+  const byId = new Map(GRAPH.nodes.map((n) => [n.id, n]));
+  const groupById = new Map(GRAPH.groups.map((g) => [g.id, g]));
+
+  /* ---------------------------------------------------------------------
+     Validate before drawing. A diagram that silently renders a broken path
+     is worse than one that refuses — an unknown id means the map and the
+     code have diverged, which is exactly what this artifact exists to catch.
+  --------------------------------------------------------------------- */
+  const problems = [];
+  for (const e of GRAPH.edges) {
+    if (!byId.has(e.from)) problems.push(`edge from unknown node "${e.from}"`);
+    if (!byId.has(e.to)) problems.push(`edge to unknown node "${e.to}"`);
+  }
+  for (const f of GRAPH.flows) {
+    for (const s of f.steps) {
+      if (!byId.has(s.node)) problems.push(`flow "${f.id}" step references unknown node "${s.node}"`);
+    }
+  }
+  for (const n of GRAPH.nodes) {
+    if (!groupById.has(n.group)) problems.push(`node "${n.id}" is in unknown group "${n.group}"`);
+  }
+  if (problems.length) {
+    const banner = document.getElementById("banner");
+    banner.className = "show";
+    banner.textContent =
+      `Graph is inconsistent (${problems.length} problem${problems.length > 1 ? "s" : ""}): ` +
+      problems.slice(0, 3).join("; ") + (problems.length > 3 ? "; …" : "");
+  }
+
+  /* ------------------------------ layout ------------------------------- */
+  const collapsed = new Set();
+
+  /** Position every group box and the nodes inside it. Deterministic. */
+  function layout() {
+    for (const g of GRAPH.groups) {
+      const members = GRAPH.nodes.filter((n) => n.group === g.id);
+      g.members = members;
+
+      if (collapsed.has(g.id)) {
+        g.w = nodeSize.w + groupChrome.pad * 2;
+        g.h = groupChrome.header + groupChrome.pad * 2 + nodeSize.h;
+        members.forEach((n) => { n.hidden = true; });
+        continue;
+      }
+
+      const cols = Math.min(g.cols, members.length) || 1;
+      const rows = Math.ceil(members.length / cols);
+      g.w = cols * nodeSize.w + (cols - 1) * nodeSize.gap + groupChrome.pad * 2;
+      g.h = groupChrome.header + groupChrome.pad * 2 + rows * nodeSize.h + (rows - 1) * nodeSize.gap;
+
+      members.forEach((n, i) => {
+        const r = Math.floor(i / cols), c = i % cols;
+        n.x = g.x + groupChrome.pad + c * (nodeSize.w + nodeSize.gap);
+        n.y = g.y + groupChrome.header + groupChrome.pad + r * (nodeSize.h + nodeSize.gap);
+        n.w = nodeSize.w;
+        n.h = nodeSize.h;
+        n.hidden = false;
+      });
+    }
+  }
+
+  /** Where an edge should attach: the node itself, or its collapsed group box. */
+  function anchor(id) {
+    const n = byId.get(id);
+    if (!n) return null;
+    const g = groupById.get(n.group);
+    if (n.hidden) return { x: g.x, y: g.y, w: g.w, h: g.h };
+    return { x: n.x, y: n.y, w: n.w, h: n.h };
+  }
+
+  /**
+   * Cubic bezier between two boxes, leaving from whichever side faces the
+   * target. Beziers rather than orthogonal routing: with 229 edges and no
+   * proper router, right-angle paths overlap into an unreadable grid, whereas
+   * gentle curves stay separable.
+   */
+  function edgePath(a, b) {
+    const ax = a.x + a.w / 2, ay = a.y + a.h / 2;
+    const bx = b.x + b.w / 2, by = b.y + b.h / 2;
+    const dx = bx - ax, dy = by - ay;
+    let sx, sy, tx, ty, c1x, c1y, c2x, c2y;
+
+    if (Math.abs(dy) >= Math.abs(dx)) {
+      sx = ax; sy = dy > 0 ? a.y + a.h : a.y;
+      tx = bx; ty = dy > 0 ? b.y : b.y + b.h;
+      const k = Math.min(Math.abs(ty - sy) * 0.5, 110) || 30;
+      c1x = sx; c1y = sy + (dy > 0 ? k : -k);
+      c2x = tx; c2y = ty - (dy > 0 ? k : -k);
+    } else {
+      sx = dx > 0 ? a.x + a.w : a.x; sy = ay;
+      tx = dx > 0 ? b.x : b.x + b.w; ty = by;
+      const k = Math.min(Math.abs(tx - sx) * 0.5, 110) || 30;
+      c1x = sx + (dx > 0 ? k : -k); c1y = sy;
+      c2x = tx - (dx > 0 ? k : -k); c2y = ty;
+    }
+    return `M${sx},${sy}C${c1x},${c1y} ${c2x},${c2y} ${tx},${ty}`;
+  }
+
+  /* ------------------------------ render ------------------------------- */
+  const SVGNS = "http://www.w3.org/2000/svg";
+  const el = (tag, attrs) => {
+    const e = document.createElementNS(SVGNS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    return e;
+  };
+
+  const layerLanes = document.getElementById("layer-lanes");
+  const layerGroups = document.getElementById("layer-groups");
+  const layerEdges = document.getElementById("layer-edges");
+  const layerFlowPath = document.getElementById("layer-flowpath");
+  const layerNodes = document.getElementById("layer-nodes");
+  const layerBadges = document.getElementById("layer-badges");
+
+  const edgeEls = new Map();  // index -> <path>
+  const nodeEls = new Map();  // id -> <g>
+
+  /**
+   * Truncate a label to fit the node box without overflowing it.
+   *
+   * Named fitLabel, not fit: `fit()` is the zoom-to-fit control below, and two
+   * function declarations of the same name in one scope silently collapse into
+   * whichever hoists last.
+   */
+  function fitLabel(text, max) {
+    return text.length <= max ? text : text.slice(0, max - 1) + "…";
+  }
+
+  function render() {
+    layout();
+    [layerLanes, layerGroups, layerEdges, layerFlowPath, layerNodes, layerBadges].forEach((l) => {
+      while (l.firstChild) l.removeChild(l.firstChild);
+    });
+    edgeEls.clear();
+    nodeEls.clear();
+
+    // Lane bands, drawn from the extent of the groups that sit in each lane.
+    let alt = false;
+    for (const lane of lanes) {
+      const gs = GRAPH.groups.filter((g) => g.lane === lane.id);
+      if (!gs.length) continue;
+      // Asymmetric vertical padding: the top gap holds the lane label, the
+      // bottom is trimmed so consecutive bands cannot overlap each other.
+      const x0 = Math.min(...gs.map((g) => g.x)) - 16;
+      const y0 = Math.min(...gs.map((g) => g.y)) - 20;
+      const x1 = Math.max(...gs.map((g) => g.x + g.w)) + 16;
+      const y1 = Math.max(...gs.map((g) => g.y + g.h)) + 10;
+      const band = el("rect", {
+        x: x0, y: y0, width: x1 - x0, height: y1 - y0, rx: 14,
+        class: "lane-band" + (alt ? " alt" : ""),
+      });
+      alt = !alt;
+      layerLanes.appendChild(band);
+      const lbl = el("text", { x: x0 + 12, y: y0 + 15, class: "lane-label" });
+      lbl.textContent = lane.label;
+      layerLanes.appendChild(lbl);
+    }
+
+    // Group boxes + collapse affordance.
+    for (const g of GRAPH.groups) {
+      layerGroups.appendChild(el("rect", {
+        x: g.x, y: g.y, width: g.w, height: g.h, class: "group-box",
+      }));
+
+      const toggle = el("g", { class: "group-toggle" });
+      toggle.appendChild(el("rect", {
+        x: g.x, y: g.y, width: g.w, height: groupChrome.header,
+        fill: "transparent",
+      }));
+      const head = el("text", { x: g.x + 11, y: g.y + 17, class: "group-head" });
+      head.textContent = (collapsed.has(g.id) ? "▸ " : "▾ ") + g.label;
+      toggle.appendChild(head);
+
+      if (collapsed.has(g.id)) {
+        const cnt = el("text", {
+          x: g.x + g.w / 2, y: g.y + groupChrome.header + groupChrome.pad + nodeSize.h / 2 + 4,
+          class: "group-count", "text-anchor": "middle",
+        });
+        cnt.textContent = g.members.length + " modules";
+        layerGroups.appendChild(cnt);
+      }
+
+      toggle.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        if (collapsed.has(g.id)) collapsed.delete(g.id); else collapsed.add(g.id);
+        render();
+        applyState();
+      });
+      layerGroups.appendChild(toggle);
+    }
+
+    // Edges. Collapsed groups collapse their edges too — dedupe so a group with
+    // 18 members does not draw 18 identical lines to the same neighbour.
+    const drawn = new Set();
+    GRAPH.edges.forEach((e, i) => {
+      const a = anchor(e.from), b = anchor(e.to);
+      if (!a || !b) return;
+      const key = `${a.x},${a.y}|${b.x},${b.y}|${e.kind}`;
+      if (drawn.has(key)) return;
+      drawn.add(key);
+      if (a.x === b.x && a.y === b.y) return; // both inside one collapsed group
+      const p = el("path", { d: edgePath(a, b), class: "edge " + e.kind });
+      layerEdges.appendChild(p);
+      edgeEls.set(i, p);
+    });
+
+    // Nodes.
+    for (const n of GRAPH.nodes) {
+      if (n.hidden) continue;
+      const g = el("g", { class: "node", "data-id": n.id, tabindex: "0" });
+
+      g.appendChild(el("rect", {
+        x: n.x, y: n.y, width: n.w, height: n.h, class: "node-box",
+      }));
+
+      const flag = n.deprecated ? "deprecated" : n.unused ? "unused" : n.testOnly ? "testOnly" : null;
+      if (flag) {
+        g.appendChild(el("rect", {
+          x: n.x + 1, y: n.y + 1, width: 3.5, height: n.h - 2,
+          rx: 1.75, class: "flag " + flag,
+        }));
+      }
+
+      const label = el("text", {
+        x: n.x + (flag ? 12 : 9), y: n.y + (n.kind === "external" ? 24 : 17),
+        class: "node-label",
+      });
+      label.textContent = fitLabel(n.label, 24);
+      g.appendChild(label);
+
+      if (n.kind !== "external") {
+        const meta = el("text", { x: n.x + (flag ? 12 : 9), y: n.y + 30, class: "node-meta" });
+        meta.textContent = n.loc ? `${n.loc} loc · ${n.deps} deps` : "";
+        g.appendChild(meta);
+      }
+
+      g.addEventListener("click", (ev) => { ev.stopPropagation(); select(n.id); });
+      g.addEventListener("keydown", (ev) => {
+        if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); select(n.id); }
+      });
+      g.addEventListener("mouseenter", (ev) => showTip(n, ev));
+      g.addEventListener("mousemove", moveTip);
+      g.addEventListener("mouseleave", hideTip);
+
+      layerNodes.appendChild(g);
+      nodeEls.set(n.id, g);
+    }
+  }
+
+  /* ----------------------------- tooltip -------------------------------- */
+  const tip = document.getElementById("tooltip");
+
+  function showTip(n, ev) {
+    const flagText = n.deprecated ? "deprecated" : n.unused ? "no importers" : n.testOnly ? "test-only" : null;
+    tip.innerHTML =
+      `<div class="t-name">${esc(n.label)}${flagText ? ` <span style="color:var(--ink-muted)">· ${flagText}</span>` : ""}</div>` +
+      (n.file ? `<div class="t-file">${esc(n.file)}</div>` : `<div class="t-file">external system</div>`) +
+      `<div class="t-desc">${esc(n.desc)}</div>` +
+      (n.file ? `<div class="t-stats">${n.loc} loc · ${n.deps} internal imports${n.sharedTypes ? " · uses shared/types" : ""}</div>` : "");
+    tip.classList.add("show");
+    moveTip(ev);
+  }
+  function moveTip(ev) {
+    const pad = 14;
+    let x = ev.clientX + pad, y = ev.clientY + pad;
+    const r = tip.getBoundingClientRect();
+    if (x + r.width > innerWidth - 8) x = ev.clientX - r.width - pad;
+    if (y + r.height > innerHeight - 8) y = ev.clientY - r.height - pad;
+    tip.style.left = x + "px";
+    tip.style.top = y + "px";
+  }
+  function hideTip() { tip.classList.remove("show"); }
+
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g,
+    (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  /* ------------------------------ state --------------------------------- */
+  let selectedId = null;
+  let activeFlow = null;
+  let flowStep = -1;
+  let filterText = "";
+
+  /**
+   * Select a module.
+   *
+   * An active flow deliberately SURVIVES this: while following a path you often
+   * want to read up on one of its modules, and losing the whole highlight to do
+   * that means re-finding your place in 229 edges. The flow keeps its
+   * highlighting; the clicked node just gains a ring and fills the detail panel.
+   * Esc, or re-clicking the flow, is how you leave a flow.
+   */
+  function select(id) {
+    selectedId = id === selectedId ? null : id;
+    if (!activeFlow) flowStep = -1;
+    renderFlowList();
+    renderDetail();
+    applyState();
+  }
+
+  /** Background click: drop the inspected module, keep the flow being followed. */
+  function clearSelection() {
+    selectedId = null;
+    renderDetail();
+    applyState();
+  }
+
+  function chooseFlow(f) {
+    activeFlow = activeFlow && activeFlow.id === f.id ? null : f;
+    flowStep = -1;
+    selectedId = null;
+    renderFlowList();
+    renderDetail();
+    applyState();
+  }
+
+  function clearAll() {
+    selectedId = null; activeFlow = null; flowStep = -1;
+    renderFlowList(); renderDetail(); applyState();
+  }
+
+  /** Edge indices that belong to the active flow, matched in either direction. */
+  function flowEdgeIndices(f) {
+    const out = new Set();
+    for (let i = 0; i < f.steps.length - 1; i++) {
+      const a = f.steps[i].node, b = f.steps[i + 1].node;
+      GRAPH.edges.forEach((e, idx) => {
+        if ((e.from === a && e.to === b) || (e.from === b && e.to === a)) out.add(idx);
+      });
+    }
+    return out;
+  }
+
+  function applyState() {
+    const filtering = filterText.length > 0;
+    const matches = (n) =>
+      !filtering ||
+      n.label.toLowerCase().includes(filterText) ||
+      (n.file || "").toLowerCase().includes(filterText) ||
+      n.desc.toLowerCase().includes(filterText);
+
+    // Clear
+    nodeEls.forEach((g) => { g.classList.remove("dimmed", "selected", "neighbor", "in-flow"); });
+    edgeEls.forEach((p) => { p.classList.remove("dimmed", "active"); });
+    while (layerBadges.firstChild) layerBadges.removeChild(layerBadges.firstChild);
+    while (layerFlowPath.firstChild) layerFlowPath.removeChild(layerFlowPath.firstChild);
+
+    if (activeFlow) {
+      const inFlow = new Set(activeFlow.steps.map((s) => s.node));
+      const activeEdges = flowEdgeIndices(activeFlow);
+      nodeEls.forEach((g, id) => {
+        if (inFlow.has(id)) g.classList.add("in-flow");
+        else g.classList.add("dimmed");
+      });
+      edgeEls.forEach((p, i) => {
+        if (activeEdges.has(i)) p.classList.add("active"); else p.classList.add("dimmed");
+      });
+
+      // The continuous route, step 1 → step n. Without this the path breaks
+      // wherever two consecutive steps have no static import between them —
+      // which is most hand-offs (a queue, a timer, an operator clicking).
+      for (let i = 0; i < activeFlow.steps.length - 1; i++) {
+        const a = anchor(activeFlow.steps[i].node);
+        const b = anchor(activeFlow.steps[i + 1].node);
+        if (!a || !b) continue;
+        if (a.x === b.x && a.y === b.y) continue; // same collapsed group
+        layerFlowPath.appendChild(el("path", { d: edgePath(a, b), class: "flow-path" }));
+      }
+
+      // Numbered step badges. A node appearing twice keeps its first number.
+      const placed = new Set();
+      activeFlow.steps.forEach((s, i) => {
+        if (placed.has(s.node)) return;
+        placed.add(s.node);
+        const a = anchor(s.node);
+        if (!a) return;
+        const b = el("g", { class: "step-badge" });
+        b.appendChild(el("circle", { cx: a.x, cy: a.y, r: 10 }));
+        const t = el("text", { x: a.x, y: a.y + 3.5 });
+        t.textContent = i + 1;
+        b.appendChild(t);
+        layerBadges.appendChild(b);
+      });
+
+      // A module inspected while a flow is active still gets its ring, even if
+      // it sits off the path — otherwise clicking it gives no visible feedback.
+      if (selectedId && nodeEls.has(selectedId)) {
+        const g = nodeEls.get(selectedId);
+        g.classList.remove("dimmed");
+        g.classList.add("selected");
+      }
+    } else if (selectedId) {
+      const neighbors = new Set([selectedId]);
+      const activeEdges = new Set();
+      GRAPH.edges.forEach((e, i) => {
+        if (e.from === selectedId) { neighbors.add(e.to); activeEdges.add(i); }
+        else if (e.to === selectedId) { neighbors.add(e.from); activeEdges.add(i); }
+      });
+      nodeEls.forEach((g, id) => {
+        if (id === selectedId) g.classList.add("selected");
+        else if (neighbors.has(id)) g.classList.add("neighbor");
+        else g.classList.add("dimmed");
+      });
+      edgeEls.forEach((p, i) => {
+        if (activeEdges.has(i)) p.classList.add("active"); else p.classList.add("dimmed");
+      });
+    } else if (filtering) {
+      nodeEls.forEach((g, id) => {
+        if (!matches(byId.get(id))) g.classList.add("dimmed");
+      });
+      edgeEls.forEach((p) => p.classList.add("dimmed"));
+    }
+  }
+
+  /* ------------------------------ panel --------------------------------- */
+  const flowsEl = document.getElementById("flows");
+  const detailSection = document.getElementById("detail-section");
+  const detailEl = document.getElementById("detail");
+
+  function renderFlowList() {
+    flowsEl.innerHTML = "";
+    for (const f of GRAPH.flows) {
+      const b = document.createElement("button");
+      b.className = "flow" + (activeFlow && activeFlow.id === f.id ? " active" : "");
+      b.innerHTML = `<div class="name">${esc(f.label)}</div><div class="desc">${esc(f.desc)}</div>`;
+      b.addEventListener("click", () => chooseFlow(f));
+      flowsEl.appendChild(b);
+
+      if (activeFlow && activeFlow.id === f.id) {
+        const ol = document.createElement("ol");
+        ol.className = "steps";
+        f.steps.forEach((s, i) => {
+          const n = byId.get(s.node);
+          const li = document.createElement("li");
+          if (i === flowStep) li.className = "focused";
+          li.innerHTML =
+            `<span class="sname">${esc(n ? n.label : s.node)}</span>` +
+            `<span class="snote">${esc(s.note)}</span>`;
+          li.addEventListener("click", () => { flowStep = i; renderFlowList(); focusNode(s.node); });
+          ol.appendChild(li);
+        });
+        flowsEl.appendChild(ol);
+      }
+    }
+  }
+
+  function renderDetail() {
+    if (!selectedId) { detailSection.hidden = true; return; }
+    const n = byId.get(selectedId);
+    detailSection.hidden = false;
+
+    const imports = GRAPH.edges.filter((e) => e.from === n.id).map((e) => byId.get(e.to));
+    const importers = GRAPH.edges.filter((e) => e.to === n.id).map((e) => byId.get(e.from));
+    const inFlows = GRAPH.flows.filter((f) => f.steps.some((s) => s.node === n.id));
+
+    const chips = [];
+    if (n.deprecated) chips.push('<span class="chip warn">deprecated</span>');
+    if (n.unused) chips.push('<span class="chip serious">no importers</span>');
+    if (n.testOnly) chips.push('<span class="chip">test-only</span>');
+    if (n.sharedTypes) chips.push('<span class="chip">shared/types</span>');
+    if (n.file) chips.push(`<span class="chip">${n.loc} loc</span>`);
+
+    const list = (arr, empty) => arr.length
+      ? arr.map((x) => `<li data-goto="${esc(x.id)}">${esc(x.label)}</li>`).join("")
+      : `<li class="empty">${empty}</li>`;
+
+    detailEl.innerHTML =
+      `<div style="font-weight:600;font-size:14px;margin-bottom:3px">${esc(n.label)}</div>` +
+      `<p class="detail-file">${esc(n.file || "external system")}</p>` +
+      (chips.length ? `<div class="chips">${chips.join("")}</div>` : "") +
+      `<p class="detail-desc">${esc(n.desc)}</p>` +
+      `<h2 style="margin-top:12px">Imports (${imports.length})</h2><ul class="rel">${list(imports, "none")}</ul>` +
+      `<h2 style="margin-top:12px">Imported by (${importers.length})</h2><ul class="rel">${list(importers, "none")}</ul>` +
+      `<h2 style="margin-top:12px">Appears in flows (${inFlows.length})</h2><ul class="rel">` +
+        (inFlows.length ? inFlows.map((f) => `<li data-flow="${esc(f.id)}">${esc(f.label)}</li>`).join("") : '<li class="empty">none</li>') +
+      `</ul>`;
+
+    detailEl.querySelectorAll("[data-goto]").forEach((li) => {
+      li.addEventListener("click", () => focusNode(li.getAttribute("data-goto"), true));
+    });
+    detailEl.querySelectorAll("[data-flow]").forEach((li) => {
+      li.addEventListener("click", () => {
+        const f = GRAPH.flows.find((x) => x.id === li.getAttribute("data-flow"));
+        if (f) chooseFlow(f);
+      });
+    });
+  }
+
+  /* --------------------------- pan & zoom -------------------------------- */
+  const wrap = document.getElementById("canvas-wrap");
+  const viewport = document.getElementById("viewport");
+  let tx = 0, ty = 0, scale = 1;
+
+  const applyTransform = () =>
+    viewport.setAttribute("transform", `translate(${tx},${ty}) scale(${scale})`);
+
+  function fit() {
+    const pad = 40;
+    const cw = wrap.clientWidth, ch = wrap.clientHeight;
+    const gs = GRAPH.groups;
+    const x0 = Math.min(...gs.map((g) => g.x)) - pad;
+    const y0 = Math.min(...gs.map((g) => g.y)) - pad;
+    const x1 = Math.max(...gs.map((g) => g.x + g.w)) + pad;
+    const y1 = Math.max(...gs.map((g) => g.y + g.h)) + pad;
+    scale = Math.min(cw / (x1 - x0), ch / (y1 - y0));
+    tx = -x0 * scale + (cw - (x1 - x0) * scale) / 2;
+    ty = -y0 * scale + (ch - (y1 - y0) * scale) / 2;
+    applyTransform();
+  }
+
+  /** Centre a node, select it, and make sure its group is expanded first. */
+  function focusNode(id, alsoSelect) {
+    const n = byId.get(id);
+    if (!n) return;
+    if (collapsed.has(n.group)) { collapsed.delete(n.group); render(); }
+    const a = anchor(id);
+    if (a) {
+      scale = Math.max(scale, 0.75);
+      tx = wrap.clientWidth / 2 - (a.x + a.w / 2) * scale;
+      ty = wrap.clientHeight / 2 - (a.y + a.h / 2) * scale;
+      applyTransform();
+    }
+    if (alsoSelect) { selectedId = id; activeFlow = null; renderFlowList(); renderDetail(); }
+    applyState();
+  }
+
+  let dragging = false, lastX = 0, lastY = 0;
+  // Distance travelled since mousedown. A pan ends by firing a click on the
+  // SVG, so without this every drag was read as a background click — which is
+  // what made a flow vanish the moment you moved the canvas.
+  let dragDist = 0;
+  const DRAG_SLOP = 4;
+
+  wrap.addEventListener("mousedown", (ev) => {
+    dragging = true; dragDist = 0;
+    lastX = ev.clientX; lastY = ev.clientY;
+    wrap.classList.add("panning");
+  });
+  addEventListener("mousemove", (ev) => {
+    if (!dragging) return;
+    const dx = ev.clientX - lastX, dy = ev.clientY - lastY;
+    dragDist += Math.abs(dx) + Math.abs(dy);
+    tx += dx; ty += dy;
+    lastX = ev.clientX; lastY = ev.clientY;
+    applyTransform();
+  });
+  addEventListener("mouseup", () => { dragging = false; wrap.classList.remove("panning"); });
+
+  wrap.addEventListener("wheel", (ev) => {
+    ev.preventDefault();
+    const r = wrap.getBoundingClientRect();
+    const mx = ev.clientX - r.left, my = ev.clientY - r.top;
+    const factor = Math.exp(-ev.deltaY * 0.0015);
+    const next = Math.min(3, Math.max(0.12, scale * factor));
+    // Keep the point under the cursor fixed while zooming.
+    tx = mx - (mx - tx) * (next / scale);
+    ty = my - (my - ty) * (next / scale);
+    scale = next;
+    applyTransform();
+  }, { passive: false });
+
+  wrap.addEventListener("click", (ev) => {
+    if (dragDist > DRAG_SLOP) return;           // that was a pan, not a click
+    if (ev.target.closest && ev.target.closest(".node, .group-toggle")) return;
+    clearSelection();                            // never clears the active flow
+  });
+
+  /* --------------------------- controls ---------------------------------- */
+  document.getElementById("btn-fit").addEventListener("click", fit);
+
+  document.getElementById("btn-collapse").addEventListener("click", (ev) => {
+    const collapseAll = collapsed.size === 0;
+    collapsed.clear();
+    if (collapseAll) GRAPH.groups.forEach((g) => collapsed.add(g.id));
+    ev.target.textContent = collapseAll ? "Expand all" : "Collapse all";
+    render(); applyState(); fit();
+  });
+
+  // localStorage throws on file:// in some browsers, and a theme preference is
+  // never worth breaking the page over.
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch { /* ignore */ } },
+  };
+
+  const saved = store.get("archmap-theme");
+  if (saved === "light" || saved === "dark") {
+    document.documentElement.setAttribute("data-theme", saved);
+  }
+
+  document.getElementById("btn-theme").addEventListener("click", () => {
+    const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    store.set("archmap-theme", next);
+  });
+
+  const search = document.getElementById("search");
+  search.addEventListener("input", () => {
+    filterText = search.value.trim().toLowerCase();
+    applyState();
+  });
+
+  addEventListener("keydown", (ev) => {
+    if (ev.key === "Escape") {
+      if (document.activeElement === search) { search.value = ""; filterText = ""; search.blur(); }
+      clearAll();
+    }
+    if (!activeFlow || document.activeElement === search) return;
+    if (ev.key === "ArrowDown" || ev.key === "ArrowUp") {
+      ev.preventDefault();
+      const delta = ev.key === "ArrowDown" ? 1 : -1;
+      flowStep = Math.max(0, Math.min(activeFlow.steps.length - 1, flowStep + delta));
+      renderFlowList();
+      focusNode(activeFlow.steps[flowStep].node);
+    }
+  });
+
+  addEventListener("resize", () => { /* keep transform; user can hit Fit */ });
+
+  /* ------------------------------ boot ----------------------------------- */
+  document.getElementById("counts").textContent =
+    `${GRAPH.nodes.length} components · ${GRAPH.edges.length} edges · ${GRAPH.flows.length} flows`;
+
+  render();
+  renderFlowList();
+  fit();
+})();
+</script>
+</body>
+</html>

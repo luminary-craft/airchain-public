@@ -1,0 +1,14 @@
+-- Migration 013: (retired) backfill release_queue from completed jobs
+--
+-- HISTORY: This migration originally re-ran the calendar backfill that
+-- migration 005 introduced (moved here so it ran after 006 normalized the
+-- jobs schema). That backfill was only ever correct on a very young database:
+-- it dates rows by jobs.timestamp (processing time, not airdate), stores bare
+-- job filenames while organic queue rows store full paths (defeating its own
+-- NOT EXISTS dedupe guard), and marks everything "processed". On mature
+-- databases it inserted a phantom calendar row for every completed job in the
+-- retention window. Migration 014 deletes those phantoms by signature.
+--
+-- Kept as a recorded no-op so databases that already ran the harmful version
+-- and fresh installs stay on the same migration sequence.
+SELECT 1;

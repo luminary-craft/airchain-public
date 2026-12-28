@@ -1,0 +1,78 @@
+# electron-builder configuration for Airchain.
+#
+# WHY this exists: `npm run build` (electron-vite) only produces JS bundles in
+# out/. This config turns those bundles + production node_modules into an
+# installable Windows app (NSIS installer in release/).
+#
+# NOTE: userData stays at %APPDATA%\the-bridge for BOTH dev and packaged runs.
+# Electron derives it from package.json "name" (verified empirically), and we
+# deliberately keep that internal name so existing databases/profiles are not
+# orphaned by the rename to Airchain. productName below only affects the
+# installer, exe, shortcuts, and window branding.
+appId: com.sebastian.airchain
+productName: Airchain
+
+directories:
+  output: release
+
+# out/ holds the electron-vite bundles; production dependencies from
+# package.json are packed automatically by electron-builder.
+# WHY assets/icon.png: the tray and BrowserWindow load it at runtime relative
+# to the bundle (nativeImage reads fine from inside asar).
+files:
+  - out/**
+  - package.json
+  - assets/icon.png
+
+asar: true
+
+# WHY asarUnpack: native .node addons and the ffmpeg executable cannot be
+# loaded/executed from inside the asar archive - they must exist as real
+# files on disk (app.asar.unpacked/).
+asarUnpack:
+  - "**/node_modules/better-sqlite3/**"
+  - "**/node_modules/onnxruntime-node/**"
+  - "**/node_modules/ffmpeg-static/**"
+
+# WHY extraResources: sileroVadDetector resolves the VAD model from
+# process.resourcesPath/models/silero_vad.onnx when app.isPackaged
+# (see src/main/services/sileroVadDetector.ts).
+extraResources:
+  - from: resources/models
+    to: models
+  # WHY: speech recognition for the promo tag review runs whisper.cpp as a
+  # separate program (like FFmpeg) with the base.en model. Both are fetched and
+  # checksum-verified by scripts/fetch-whisper.cjs, which every dist/release
+  # script runs first; they are too large for Git. Resolved at runtime from
+  # process.resourcesPath/whisper (see src/main/services/speechRecognizer.ts).
+  - from: resources/whisper
+    to: whisper
+  # WHY: the migrator reads .sql files from disk at runtime; they are not part
+  # of the out/ bundles. Fresh installs create their entire schema from these.
+  - from: src/main/database/migrations
+    to: migrations
+
+# Update feed: installed copies check this repository for new releases. If you
+# build your own version, change owner/repo to yours.
+#
+# Publish with:  npm run release      (requires GH_TOKEN with repo scope)
+# The token is used only on the build machine; it is never packaged.
+publish:
+  provider: github
+  owner: luminary-craft
+  repo: airchain-public
+  releaseType: release
+
+win:
+  target:
+    - nsis
+  # 1024x1024 source; electron-builder generates all required sizes/ico.
+  icon: assets/icon.png
+
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+
+# WHY npmRebuild: better-sqlite3 must be compiled against the packaged
+# Electron's ABI (same reason `npm run rebuild` exists for dev).
+npmRebuild: true

@@ -1,0 +1,3686 @@
+{
+  "$schema": "https://airchain.local/architecture-graph.schema.json",
+  "version": 1,
+  "generated": {
+    "source": "scripts/extract-graph.cjs",
+    "authoredAt": "2026-08-05",
+    "metricsSyncedAt": "2026-12-28"
+  },
+  "meta": {
+    "project": "Airchain (the-bridge)",
+    "description": "Module-level architecture map of the Airchain Electron app. Nodes are source modules and external systems; edges are real static imports plus hand-authored IPC and I/O crossings; flows are traced runtime paths.",
+    "canvas": {
+      "width": 2640,
+      "height": 1500
+    },
+    "nodeSize": {
+      "w": 168,
+      "h": 40,
+      "gap": 10
+    },
+    "groupChrome": {
+      "header": 26,
+      "pad": 14
+    },
+    "lanes": [
+      {
+        "id": "renderer",
+        "label": "Renderer"
+      },
+      {
+        "id": "bridge",
+        "label": "Preload"
+      },
+      {
+        "id": "ipc",
+        "label": "IPC"
+      },
+      {
+        "id": "engine",
+        "label": "Engine"
+      },
+      {
+        "id": "services",
+        "label": "Services"
+      },
+      {
+        "id": "database",
+        "label": "Database"
+      },
+      {
+        "id": "sources",
+        "label": "External in"
+      },
+      {
+        "id": "sinks",
+        "label": "External out"
+      },
+      {
+        "id": "util",
+        "label": "Utils"
+      },
+      {
+        "id": "shared",
+        "label": "Shared"
+      }
+    ]
+  },
+  "groups": [
+    {
+      "id": "ui.pages",
+      "label": "Renderer · pages",
+      "lane": "renderer",
+      "x": 340,
+      "y": 40,
+      "cols": 5
+    },
+    {
+      "id": "ui.editor",
+      "label": "Renderer · profile editor",
+      "lane": "renderer",
+      "x": 1280,
+      "y": 40,
+      "cols": 4
+    },
+    {
+      "id": "ui.state",
+      "label": "Renderer · state & utils",
+      "lane": "renderer",
+      "x": 2042,
+      "y": 40,
+      "cols": 3
+    },
+    {
+      "id": "bridge",
+      "label": "Preload bridge",
+      "lane": "bridge",
+      "x": 1280,
+      "y": 215,
+      "cols": 1
+    },
+    {
+      "id": "app",
+      "label": "Composition root",
+      "lane": "ipc",
+      "x": 340,
+      "y": 340,
+      "cols": 1
+    },
+    {
+      "id": "ipc",
+      "label": "IPC handlers",
+      "lane": "ipc",
+      "x": 760,
+      "y": 340,
+      "cols": 6
+    },
+    {
+      "id": "ext.in",
+      "label": "Sources",
+      "lane": "sources",
+      "x": 40,
+      "y": 580,
+      "cols": 1
+    },
+    {
+      "id": "engine",
+      "label": "Engine",
+      "lane": "engine",
+      "x": 280,
+      "y": 580,
+      "cols": 3
+    },
+    {
+      "id": "svc.transport",
+      "label": "Transport",
+      "lane": "services",
+      "x": 880,
+      "y": 580,
+      "cols": 1
+    },
+    {
+      "id": "svc.weather",
+      "label": "Weather",
+      "lane": "services",
+      "x": 1096,
+      "y": 580,
+      "cols": 1
+    },
+    {
+      "id": "svc.promo",
+      "label": "Promo & VAD",
+      "lane": "services",
+      "x": 1312,
+      "y": 580,
+      "cols": 1
+    },
+    {
+      "id": "svc.reports",
+      "label": "Reports & parsers",
+      "lane": "services",
+      "x": 1528,
+      "y": 580,
+      "cols": 2
+    },
+    {
+      "id": "svc.music",
+      "label": "Music library",
+      "lane": "services",
+      "x": 1922,
+      "y": 580,
+      "cols": 1
+    },
+    {
+      "id": "svc.core",
+      "label": "Core services",
+      "lane": "services",
+      "x": 880,
+      "y": 800,
+      "cols": 2
+    },
+    {
+      "id": "svc.platform",
+      "label": "Platform services",
+      "lane": "services",
+      "x": 1274,
+      "y": 800,
+      "cols": 2
+    },
+    {
+      "id": "ext.out",
+      "label": "Sinks",
+      "lane": "sinks",
+      "x": 2200,
+      "y": 580,
+      "cols": 1
+    },
+    {
+      "id": "ext.bin",
+      "label": "Binaries & models",
+      "lane": "sinks",
+      "x": 2200,
+      "y": 850,
+      "cols": 1
+    },
+    {
+      "id": "db.core",
+      "label": "Database · core",
+      "lane": "database",
+      "x": 280,
+      "y": 1090,
+      "cols": 3
+    },
+    {
+      "id": "db.repo",
+      "label": "Database · repositories",
+      "lane": "database",
+      "x": 880,
+      "y": 1090,
+      "cols": 4
+    },
+    {
+      "id": "util",
+      "label": "Main utils",
+      "lane": "util",
+      "x": 280,
+      "y": 1280,
+      "cols": 3
+    },
+    {
+      "id": "shared",
+      "label": "Shared contracts",
+      "lane": "shared",
+      "x": 880,
+      "y": 1280,
+      "cols": 4
+    }
+  ],
+  "nodes": [
+    {
+      "id": "ext.ftp",
+      "label": "FTP / SFTP server",
+      "file": null,
+      "group": "ext.in",
+      "lane": "sources",
+      "kind": "external",
+      "desc": "Remote syndication servers polled on a cron schedule for new show audio.",
+      "loc": 0,
+      "deps": 0
+    },
+    {
+      "id": "ext.watch",
+      "label": "Watched folders",
+      "file": null,
+      "group": "ext.in",
+      "lane": "sources",
+      "kind": "external",
+      "desc": "Local or UNC directories monitored by chokidar for dropped files.",
+      "loc": 0,
+      "deps": 0
+    },
+    {
+      "id": "ext.nws",
+      "label": "api.weather.gov",
+      "file": null,
+      "group": "ext.in",
+      "lane": "sources",
+      "kind": "external",
+      "desc": "National Weather Service: gridpoint forecasts, active alerts, county geometry.",
+      "loc": 0,
+      "deps": 0
+    },
+    {
+      "id": "ext.mic",
+      "label": "Microphone",
+      "file": null,
+      "group": "ext.in",
+      "lane": "sources",
+      "kind": "external",
+      "desc": "Captured in the renderer via getUserMedia for the weather recorder.",
+      "loc": 0,
+      "deps": 0
+    },
+    {
+      "id": "ext.imedia",
+      "label": "iMediaTouch logs",
+      "file": null,
+      "group": "ext.in",
+      "lane": "sources",
+      "kind": "external",
+      "desc": "Station automation logs parsed for proof-of-airing evidence.",
+      "loc": 0,
+      "deps": 0
+    },
+    {
+      "id": "ext.musiccsv",
+      "label": "Music CSV export",
+      "file": null,
+      "group": "ext.in",
+      "lane": "sources",
+      "kind": "external",
+      "desc": "Music scheduler CSV export imported into the local track library.",
+      "loc": 0,
+      "deps": 0
+    },
+    {
+      "id": "ext.delivery",
+      "label": "Delivery folders",
+      "file": null,
+      "group": "ext.out",
+      "lane": "sinks",
+      "kind": "external",
+      "desc": "Final destination directories the automation system plays from.",
+      "loc": 0,
+      "deps": 0
+    },
+    {
+      "id": "ext.smtp",
+      "label": "SMTP server",
+      "file": null,
+      "group": "ext.out",
+      "lane": "sinks",
+      "kind": "external",
+      "desc": "Outbound mail for release notifications and crash reports.",
+      "loc": 0,
+      "deps": 0
+    },
+    {
+      "id": "ext.pdf",
+      "label": "PDF output",
+      "file": null,
+      "group": "ext.out",
+      "lane": "sinks",
+      "kind": "external",
+      "desc": "Generated proof-of-airing affidavits and billing invoices.",
+      "loc": 0,
+      "deps": 0
+    },
+    {
+      "id": "ext.github",
+      "label": "GitHub releases",
+      "file": null,
+      "group": "ext.out",
+      "lane": "sinks",
+      "kind": "external",
+      "desc": "airchain-releases feed polled by electron-updater.",
+      "loc": 0,
+      "deps": 0
+    },
+    {
+      "id": "ext.ffmpeg",
+      "label": "FFmpeg binary",
+      "file": null,
+      "group": "ext.bin",
+      "lane": "sinks",
+      "kind": "external",
+      "desc": "Bundled via ffmpeg-static; spawned for every processing job.",
+      "loc": 0,
+      "deps": 0
+    },
+    {
+      "id": "ext.onnx",
+      "label": "Silero VAD model",
+      "file": null,
+      "group": "ext.bin",
+      "lane": "sinks",
+      "kind": "external",
+      "desc": "ONNX voice-activity model run through onnxruntime-node.",
+      "loc": 0,
+      "deps": 0
+    },
+    {
+      "id": "ui.app",
+      "label": "App",
+      "file": "src/renderer/App.tsx",
+      "group": "ui.pages",
+      "lane": "renderer",
+      "kind": "module",
+      "desc": "Root shell: routing between pages and theme provisioning.",
+      "loc": 211,
+      "deps": 1
+    },
+    {
+      "id": "ui.activity",
+      "label": "History",
+      "file": "src/renderer/pages/History.tsx",
+      "group": "ui.pages",
+      "lane": "renderer",
+      "kind": "module",
+      "desc": "What happened: filterable job history, automated tag checks versus the operator, and the engine log.",
+      "loc": 464,
+      "deps": 3,
+      "sharedTypes": true
+    },
+    {
+      "id": "ui.calendar",
+      "label": "Calendar",
+      "file": "src/renderer/pages/Calendar.tsx",
+      "group": "ui.pages",
+      "lane": "renderer",
+      "kind": "module",
+      "desc": "Month grid of expected vs processed airings, with day drill-down.",
+      "loc": 651,
+      "deps": 3,
+      "sharedTypes": true
+    },
+    {
+      "id": "ui.invoices",
+      "label": "Invoices",
+      "file": "src/renderer/pages/Invoices.tsx",
+      "group": "ui.pages",
+      "lane": "renderer",
+      "kind": "module",
+      "desc": "Billing invoice generation and history.",
+      "loc": 273,
+      "deps": 1,
+      "sharedTypes": true
+    },
+    {
+      "id": "ui.music",
+      "label": "MusicLibrary",
+      "file": "src/renderer/pages/MusicLibrary.tsx",
+      "group": "ui.pages",
+      "lane": "renderer",
+      "kind": "module",
+      "desc": "Track library browser and CSV import entry point.",
+      "loc": 462,
+      "deps": 1
+    },
+    {
+      "id": "ui.profileList",
+      "label": "ProfileList",
+      "file": "src/renderer/pages/ProfileList.tsx",
+      "group": "ui.pages",
+      "lane": "renderer",
+      "kind": "module",
+      "desc": "Show profile index: create, duplicate, export, delete.",
+      "loc": 454,
+      "deps": 1,
+      "sharedTypes": true
+    },
+    {
+      "id": "ui.reports",
+      "label": "Reports",
+      "file": "src/renderer/pages/Reports.tsx",
+      "group": "ui.pages",
+      "lane": "renderer",
+      "kind": "module",
+      "desc": "Proof-of-airing report building from indexed automation logs.",
+      "loc": 703,
+      "deps": 2,
+      "sharedTypes": true
+    },
+    {
+      "id": "ui.settings",
+      "label": "Settings",
+      "file": "src/renderer/pages/Settings.tsx",
+      "group": "ui.pages",
+      "lane": "renderer",
+      "kind": "module",
+      "desc": "Global settings: email, retention, startup, updates.",
+      "loc": 1465,
+      "deps": 2,
+      "sharedTypes": true
+    },
+    {
+      "id": "ui.todo",
+      "label": "ToDo",
+      "file": "src/renderer/pages/ToDo.tsx",
+      "group": "ui.pages",
+      "lane": "renderer",
+      "kind": "module",
+      "desc": "Today's lineup: what is due, held, missing, or already delivered.",
+      "loc": 1322,
+      "deps": 7,
+      "sharedTypes": true
+    },
+    {
+      "id": "ui.weather",
+      "label": "Weather",
+      "file": "src/renderer/pages/Weather.tsx",
+      "group": "ui.pages",
+      "lane": "renderer",
+      "kind": "module",
+      "desc": "Weather recorder: forecast review, script, mic capture, delivery.",
+      "loc": 345,
+      "deps": 2,
+      "sharedTypes": true
+    },
+    {
+      "id": "ui.editor.root",
+      "label": "ProfileEditor",
+      "file": "src/renderer/pages/ProfileEditor/ProfileEditor.tsx",
+      "group": "ui.editor",
+      "lane": "renderer",
+      "kind": "module",
+      "desc": "Tabbed editor shell owning draft profile state across all six tabs.",
+      "loc": 438,
+      "deps": 7,
+      "sharedTypes": true
+    },
+    {
+      "id": "ui.editor.source",
+      "label": "SourceTab",
+      "file": "src/renderer/pages/ProfileEditor/SourceTab.tsx",
+      "group": "ui.editor",
+      "lane": "renderer",
+      "kind": "module",
+      "desc": "Ingest configuration: FTP/SFTP credentials, watch folders, pattern detection.",
+      "loc": 1235,
+      "deps": 1,
+      "sharedTypes": true
+    },
+    {
+      "id": "ui.editor.audio",
+      "label": "AudioTab",
+      "file": "src/renderer/pages/ProfileEditor/AudioTab.tsx",
+      "group": "ui.editor",
+      "lane": "renderer",
+      "kind": "module",
+      "desc": "Normalization, trim, and encoding settings for the FFmpeg chain.",
+      "loc": 314,
+      "deps": 1,
+      "sharedTypes": true
+    },
+    {
+      "id": "ui.editor.metadata",
+      "label": "MetadataTab",
+      "file": "src/renderer/pages/ProfileEditor/MetadataTab.tsx",
+      "group": "ui.editor",
+      "lane": "renderer",
+      "kind": "module",
+      "desc": "BWF/CART field mapping with live token preview.",
+      "loc": 1076,
+      "deps": 2,
+      "sharedTypes": true
+    },
+    {
+      "id": "ui.editor.export",
+      "label": "ExportTab",
+      "file": "src/renderer/pages/ProfileEditor/ExportTab.tsx",
+      "group": "ui.editor",
+      "lane": "renderer",
+      "kind": "module",
+      "desc": "Output naming and delivery destination configuration.",
+      "loc": 356,
+      "deps": 1,
+      "sharedTypes": true
+    },
+    {
+      "id": "ui.editor.promo",
+      "label": "PromoTab",
+      "file": "src/renderer/pages/ProfileEditor/PromoTab.tsx",
+      "group": "ui.editor",
+      "lane": "renderer",
+      "kind": "module",
+      "desc": "Promo detection, VAD tagging, and separate promo delivery rules.",
+      "loc": 1636,
+      "deps": 1,
+      "sharedTypes": true
+    },
+    {
+      "id": "ui.editor.schedule",
+      "label": "ScheduleReleaseTab",
+      "file": "src/renderer/pages/ProfileEditor/ScheduleReleaseTab.tsx",
+      "group": "ui.editor",
+      "lane": "renderer",
+      "kind": "module",
+      "desc": "Per-day airtimes and the hold-and-release strategy.",
+      "loc": 744,
+      "deps": 2,
+      "sharedTypes": true
+    },
+    {
+      "id": "ui.store.profile",
+      "label": "profileStore",
+      "file": "src/renderer/store/profileStore.ts",
+      "group": "ui.state",
+      "lane": "renderer",
+      "kind": "module",
+      "desc": "Zustand store for the profile list. Currently unreferenced: pages read profiles over IPC instead.",
+      "loc": 16,
+      "deps": 1,
+      "unused": true,
+      "sharedTypes": true
+    },
+    {
+      "id": "ui.store.theme",
+      "label": "themeStore",
+      "file": "src/renderer/store/themeStore.ts",
+      "group": "ui.state",
+      "lane": "renderer",
+      "kind": "module",
+      "desc": "Zustand store for the active theme (Washi, Yoru, Cyber).",
+      "loc": 70,
+      "deps": 0
+    },
+    {
+      "id": "ui.util.dayStatus",
+      "label": "dayStatusSummary",
+      "file": "src/shared/dayStatusSummary.ts",
+      "group": "shared",
+      "lane": "shared",
+      "kind": "module",
+      "desc": "The one rule for a show's state on a day, shared by the week strip, day details, Calendar tiles and Today card.",
+      "loc": 160,
+      "deps": 0
+    },
+    {
+      "id": "ui.util.updatePoll",
+      "label": "updatePolling",
+      "file": "src/renderer/utils/updatePolling.ts",
+      "group": "ui.state",
+      "lane": "renderer",
+      "kind": "module",
+      "desc": "Polls update state so Settings can show download progress.",
+      "loc": 36,
+      "deps": 0
+    },
+    {
+      "id": "ui.util.logger",
+      "label": "logger (renderer)",
+      "file": "src/renderer/utils/logger.ts",
+      "group": "ui.state",
+      "lane": "renderer",
+      "kind": "module",
+      "desc": "Renderer-side logging shim. Currently unreferenced: components call console.* directly, which captureConsole routes into electron-log.",
+      "loc": 53,
+      "deps": 0,
+      "unused": true
+    },
+    {
+      "id": "ui.util.backdropClose",
+      "label": "useBackdropClose",
+      "file": "src/renderer/hooks/useBackdropClose.ts",
+      "group": "ui.state",
+      "lane": "renderer",
+      "kind": "module",
+      "desc": "Backdrop dismissal that ignores a drag which began inside the modal.",
+      "loc": 57,
+      "deps": 0
+    },
+    {
+      "id": "ui.util.promoActions",
+      "label": "usePromoActions",
+      "file": "src/renderer/hooks/usePromoActions.ts",
+      "group": "ui.state",
+      "lane": "renderer",
+      "kind": "module",
+      "desc": "Asks, then removes a waiting promo or runs it again; shared by To Do and the calendar.",
+      "loc": 97,
+      "deps": 0
+    },
+    {
+      "id": "ui.util.variantPool",
+      "label": "variantPool",
+      "file": "src/renderer/utils/variantPool.ts",
+      "group": "ui.state",
+      "lane": "renderer",
+      "kind": "module",
+      "desc": "Edits weather intro/sign-off pools and flags fragment entries.",
+      "loc": 113,
+      "deps": 0
+    },
+    {
+      "id": "bridge.preload",
+      "label": "preload",
+      "file": "src/main/preload.ts",
+      "group": "bridge",
+      "lane": "bridge",
+      "kind": "module",
+      "desc": "contextBridge surface: the only channel between renderer and main. contextIsolation on, sandbox on, nodeIntegration off.",
+      "loc": 798,
+      "deps": 6,
+      "sharedTypes": true
+    },
+    {
+      "id": "app.main",
+      "label": "index (main)",
+      "file": "src/main/index.ts",
+      "group": "app",
+      "lane": "ipc",
+      "kind": "module",
+      "desc": "Electron entry: single-instance lock, DB boot, IPC registration, engine start, tray, shutdown ordering.",
+      "loc": 547,
+      "deps": 23
+    },
+    {
+      "id": "ipc.index",
+      "label": "index",
+      "file": "src/main/ipc/index.ts",
+      "group": "ipc",
+      "lane": "ipc",
+      "kind": "module",
+      "desc": "registerAllHandlers() — every handler module must be registered here.",
+      "loc": 46,
+      "deps": 12
+    },
+    {
+      "id": "ipc.handlers",
+      "label": "handlers",
+      "file": "src/main/ipc/handlers.ts",
+      "group": "ipc",
+      "lane": "ipc",
+      "kind": "module",
+      "desc": "Deprecated re-export shim kept for backward compatibility; main/index.ts still imports through it.",
+      "loc": 6,
+      "deps": 0,
+      "deprecated": true
+    },
+    {
+      "id": "ipc.profile",
+      "label": "profileHandlers",
+      "file": "src/main/ipc/profileHandlers.ts",
+      "group": "ipc",
+      "lane": "ipc",
+      "kind": "module",
+      "desc": "Profile CRUD, export/import, and engine reload on save.",
+      "loc": 268,
+      "deps": 6,
+      "sharedTypes": true
+    },
+    {
+      "id": "ipc.engine",
+      "label": "engineHandlers",
+      "file": "src/main/ipc/engineHandlers.ts",
+      "group": "ipc",
+      "lane": "ipc",
+      "kind": "module",
+      "desc": "Engine control (pause/resume), status snapshots, manual scan and poll triggers.",
+      "loc": 634,
+      "deps": 9,
+      "sharedTypes": true
+    },
+    {
+      "id": "ipc.job",
+      "label": "jobHandlers",
+      "file": "src/main/ipc/jobHandlers.ts",
+      "group": "ipc",
+      "lane": "ipc",
+      "kind": "module",
+      "desc": "Job history queries, retention pruning, CSV export, per-job timeline.",
+      "loc": 265,
+      "deps": 5,
+      "sharedTypes": true
+    },
+    {
+      "id": "ipc.history",
+      "label": "historyHandlers",
+      "file": "src/main/ipc/historyHandlers.ts",
+      "group": "ipc",
+      "lane": "ipc",
+      "kind": "module",
+      "desc": "Read-only queries behind the History page: jobs with show names, and tag checks.",
+      "loc": 56,
+      "deps": 5,
+      "sharedTypes": true
+    },
+    {
+      "id": "ipc.dialog",
+      "label": "dialogHandlers",
+      "file": "src/main/ipc/dialogHandlers.ts",
+      "group": "ipc",
+      "lane": "ipc",
+      "kind": "module",
+      "desc": "Native file/folder pickers and settings.json read/write.",
+      "loc": 739,
+      "deps": 4
+    },
+    {
+      "id": "ipc.calendar",
+      "label": "calendarHandlers",
+      "file": "src/main/ipc/calendarHandlers.ts",
+      "group": "ipc",
+      "lane": "ipc",
+      "kind": "module",
+      "desc": "Calendar month data and expected-vs-processed reconciliation.",
+      "loc": 75,
+      "deps": 1
+    },
+    {
+      "id": "ipc.email",
+      "label": "emailHandlers",
+      "file": "src/main/ipc/emailHandlers.ts",
+      "group": "ipc",
+      "lane": "ipc",
+      "kind": "module",
+      "desc": "SMTP configuration, credential encryption, and test sends.",
+      "loc": 96,
+      "deps": 4,
+      "sharedTypes": true
+    },
+    {
+      "id": "ipc.todo",
+      "label": "todoHandlers",
+      "file": "src/main/ipc/todoHandlers.ts",
+      "group": "ipc",
+      "lane": "ipc",
+      "kind": "module",
+      "desc": "Today's lineup queries and reject/auto-expand actions.",
+      "loc": 837,
+      "deps": 18,
+      "sharedTypes": true
+    },
+    {
+      "id": "ipc.lineup",
+      "label": "todayLineupComposer",
+      "file": "src/main/ipc/todayLineupComposer.ts",
+      "group": "ipc",
+      "lane": "ipc",
+      "kind": "module",
+      "desc": "Assembles the lineup from calendar, streaks, and holding templates.",
+      "loc": 279,
+      "deps": 2,
+      "sharedTypes": true
+    },
+    {
+      "id": "ipc.dayDiag",
+      "label": "dayDiagnostics",
+      "file": "src/main/ipc/dayDiagnostics.ts",
+      "group": "ipc",
+      "lane": "ipc",
+      "kind": "module",
+      "desc": "Explains why a given day resolved the way it did — debugging aid.",
+      "loc": 55,
+      "deps": 1
+    },
+    {
+      "id": "ipc.ftpBrowser",
+      "label": "ftpBrowserHandlers",
+      "file": "src/main/ipc/ftpBrowserHandlers.ts",
+      "group": "ipc",
+      "lane": "ipc",
+      "kind": "module",
+      "desc": "Remote directory browsing used when configuring a source.",
+      "loc": 151,
+      "deps": 4,
+      "sharedTypes": true
+    },
+    {
+      "id": "ipc.pattern",
+      "label": "patternHandlers",
+      "file": "src/main/ipc/patternHandlers.ts",
+      "group": "ipc",
+      "lane": "ipc",
+      "kind": "module",
+      "desc": "Filename pattern detection over a sampled remote listing.",
+      "loc": 75,
+      "deps": 2
+    },
+    {
+      "id": "ipc.report",
+      "label": "reportHandlers",
+      "file": "src/main/ipc/reportHandlers.ts",
+      "group": "ipc",
+      "lane": "ipc",
+      "kind": "module",
+      "desc": "Log indexing, proof-of-airing generation, and billing invoices.",
+      "loc": 209,
+      "deps": 7
+    },
+    {
+      "id": "ipc.music",
+      "label": "musicLibraryHandlers",
+      "file": "src/main/ipc/musicLibraryHandlers.ts",
+      "group": "ipc",
+      "lane": "ipc",
+      "kind": "module",
+      "desc": "Music CSV import with column mapping, and track queries.",
+      "loc": 127,
+      "deps": 3
+    },
+    {
+      "id": "ipc.weather",
+      "label": "weatherHandlers",
+      "file": "src/main/ipc/weatherHandlers.ts",
+      "group": "ipc",
+      "lane": "ipc",
+      "kind": "module",
+      "desc": "Forecast fetch, script composition, take finalization, delivery logging.",
+      "loc": 522,
+      "deps": 12,
+      "sharedTypes": true
+    },
+    {
+      "id": "ipc.startup",
+      "label": "startupHandlers",
+      "file": "src/main/ipc/startupHandlers.ts",
+      "group": "ipc",
+      "lane": "ipc",
+      "kind": "module",
+      "desc": "Launch-at-login and keep-awake settings.",
+      "loc": 77,
+      "deps": 3
+    },
+    {
+      "id": "ipc.update",
+      "label": "updateHandlers",
+      "file": "src/main/ipc/updateHandlers.ts",
+      "group": "ipc",
+      "lane": "ipc",
+      "kind": "module",
+      "desc": "Update check, download, and the 3-4am install gate.",
+      "loc": 94,
+      "deps": 4
+    },
+    {
+      "id": "engine.profileEngine",
+      "label": "profile-engine",
+      "file": "src/main/engine/profile-engine.ts",
+      "group": "engine",
+      "lane": "engine",
+      "kind": "module",
+      "desc": "Central orchestrator: owns watchers, pollers, and the job queue; routes every detected file through processing, metadata, and release.",
+      "loc": 2072,
+      "deps": 20,
+      "sharedTypes": true
+    },
+    {
+      "id": "engine.jobQueue",
+      "label": "jobQueue",
+      "file": "src/main/engine/jobQueue.ts",
+      "group": "engine",
+      "lane": "engine",
+      "kind": "module",
+      "desc": "In-memory concurrency-limited queue; persists status to the jobs table.",
+      "loc": 259,
+      "deps": 3,
+      "sharedTypes": true
+    },
+    {
+      "id": "engine.processing",
+      "label": "processing",
+      "file": "src/main/engine/processing.ts",
+      "group": "engine",
+      "lane": "engine",
+      "kind": "module",
+      "desc": "Spawns FFmpeg for normalization, trimming, and encoding.",
+      "loc": 271,
+      "deps": 4,
+      "sharedTypes": true
+    },
+    {
+      "id": "engine.audioChain",
+      "label": "audio-chain",
+      "file": "src/main/engine/audio-chain.ts",
+      "group": "engine",
+      "lane": "engine",
+      "kind": "module",
+      "desc": "Builds the FFmpeg filter chain from profile audio settings.",
+      "loc": 58,
+      "deps": 1,
+      "sharedTypes": true
+    },
+    {
+      "id": "engine.metadata",
+      "label": "metadata",
+      "file": "src/main/engine/metadata.ts",
+      "group": "engine",
+      "lane": "engine",
+      "kind": "module",
+      "desc": "Injects BWF BEXT and CART chunks. WAV only — MP3 output is logged and skipped.",
+      "loc": 456,
+      "deps": 2,
+      "sharedTypes": true
+    },
+    {
+      "id": "engine.promoMetadata",
+      "label": "promoMetadata",
+      "file": "src/main/engine/promoMetadata.ts",
+      "group": "engine",
+      "lane": "engine",
+      "kind": "module",
+      "desc": "Promo-specific metadata fields layered over the base injection.",
+      "loc": 55,
+      "deps": 1,
+      "sharedTypes": true
+    },
+    {
+      "id": "engine.releaseScheduler",
+      "label": "release-scheduler",
+      "file": "src/main/engine/release-scheduler.ts",
+      "group": "engine",
+      "lane": "engine",
+      "kind": "module",
+      "desc": "Hold-and-release timer: moves held files to delivery at their scheduled airtime.",
+      "loc": 1001,
+      "deps": 8,
+      "sharedTypes": true
+    },
+    {
+      "id": "engine.watcher",
+      "label": "watcher",
+      "file": "src/main/engine/watcher.ts",
+      "group": "engine",
+      "lane": "engine",
+      "kind": "module",
+      "desc": "chokidar watchers over local and UNC folders, with stability debouncing.",
+      "loc": 1042,
+      "deps": 3,
+      "sharedTypes": true
+    },
+    {
+      "id": "engine.ftpPoller",
+      "label": "ftp-poller",
+      "file": "src/main/engine/ftp-poller.ts",
+      "group": "engine",
+      "lane": "engine",
+      "kind": "module",
+      "desc": "Cron-driven remote polling and download, deduplicated against history.",
+      "loc": 1011,
+      "deps": 7,
+      "sharedTypes": true
+    },
+    {
+      "id": "engine.retrigger",
+      "label": "retrigger",
+      "file": "src/main/engine/retrigger.ts",
+      "group": "engine",
+      "lane": "engine",
+      "kind": "module",
+      "desc": "Chooses the right ingest re-trigger for a profile: folder scan for folder-watch sources, poller for ftp/sftp.",
+      "loc": 69,
+      "deps": 0
+    },
+    {
+      "id": "engine.fileTokenUtils",
+      "label": "fileTokenUtils",
+      "file": "src/main/engine/fileTokenUtils.ts",
+      "group": "engine",
+      "lane": "engine",
+      "kind": "module",
+      "desc": "Parses airdates and tokens out of filenames; shared by every ingest path.",
+      "loc": 262,
+      "deps": 0
+    },
+    {
+      "id": "engine.holdingPath",
+      "label": "holdingPath",
+      "file": "src/main/engine/holdingPath.ts",
+      "group": "engine",
+      "lane": "engine",
+      "kind": "module",
+      "desc": "Resolves the per-profile holding directory for files awaiting release.",
+      "loc": 55,
+      "deps": 0
+    },
+    {
+      "id": "engine.promoRestart",
+      "label": "promoRestart",
+      "file": "src/main/engine/promoRestart.ts",
+      "group": "engine",
+      "lane": "engine",
+      "kind": "module",
+      "desc": "Finds the source file behind a queued promo by its air date, for Start over.",
+      "loc": 32,
+      "deps": 2
+    },
+    {
+      "id": "engine.holdingTemplate",
+      "label": "holdingTemplateMatcher",
+      "file": "src/main/engine/holdingTemplateMatcher.ts",
+      "group": "engine",
+      "lane": "engine",
+      "kind": "module",
+      "desc": "Matches held files against expected filename templates.",
+      "loc": 185,
+      "deps": 1
+    },
+    {
+      "id": "svc.keyedMutex",
+      "label": "keyedMutex",
+      "file": "src/main/services/keyedMutex.ts",
+      "group": "svc.transport",
+      "lane": "services",
+      "kind": "module",
+      "desc": "Serialises operations that share a pooled FTP/SFTP connection so a browse cannot abort an in-flight download.",
+      "loc": 68,
+      "deps": 0
+    },
+    {
+      "id": "svc.ftp",
+      "label": "ftpService",
+      "file": "src/main/services/ftpService.ts",
+      "group": "svc.transport",
+      "lane": "services",
+      "kind": "module",
+      "desc": "basic-ftp singleton with a pooled connection and a reaper interval; shut down on before-quit.",
+      "loc": 372,
+      "deps": 3,
+      "sharedTypes": true
+    },
+    {
+      "id": "svc.sftp",
+      "label": "sftpService",
+      "file": "src/main/services/sftpService.ts",
+      "group": "svc.transport",
+      "lane": "services",
+      "kind": "module",
+      "desc": "ssh2-sftp-client singleton, same pooling and shutdown contract as ftpService.",
+      "loc": 292,
+      "deps": 3,
+      "sharedTypes": true
+    },
+    {
+      "id": "svc.nws",
+      "label": "nwsClient",
+      "file": "src/main/services/weather/nwsClient.ts",
+      "group": "svc.weather",
+      "lane": "services",
+      "kind": "module",
+      "desc": "NWS API client: forecast, alerts, county resolution, geometry, with caching.",
+      "loc": 292,
+      "deps": 2
+    },
+    {
+      "id": "svc.scriptComposer",
+      "label": "scriptComposer",
+      "file": "src/main/services/weather/scriptComposer.ts",
+      "group": "svc.weather",
+      "lane": "services",
+      "kind": "module",
+      "desc": "Turns gridpoint numerics into a spoken script: trends, precip timing, comfort, alerts.",
+      "loc": 671,
+      "deps": 2
+    },
+    {
+      "id": "svc.weatherFinalize",
+      "label": "finalize",
+      "file": "src/main/services/weather/finalize.ts",
+      "group": "svc.weather",
+      "lane": "services",
+      "kind": "module",
+      "desc": "Finalizes a recorded take: processing, metadata, delivery, and logging.",
+      "loc": 112,
+      "deps": 1
+    },
+    {
+      "id": "svc.promoTag",
+      "label": "promoTagService",
+      "file": "src/main/services/promoTagService.ts",
+      "group": "svc.promo",
+      "lane": "services",
+      "kind": "module",
+      "desc": "Detects and tags promo content within an incoming file.",
+      "loc": 895,
+      "deps": 4,
+      "sharedTypes": true
+    },
+    {
+      "id": "svc.vad",
+      "label": "sileroVadDetector",
+      "file": "src/main/services/sileroVadDetector.ts",
+      "group": "svc.promo",
+      "lane": "services",
+      "kind": "module",
+      "desc": "Silero voice-activity detection over onnxruntime-node.",
+      "loc": 351,
+      "deps": 1
+    },
+    {
+      "id": "svc.speechRecognizer",
+      "label": "speechRecognizer",
+      "file": "src/main/services/speechRecognizer.ts",
+      "group": "svc.promo",
+      "lane": "services",
+      "kind": "module",
+      "desc": "Finds the last spoken word in a promo by running Whisper (whisper.cpp) as a separate program.",
+      "loc": 257,
+      "deps": 1
+    },
+    {
+      "id": "svc.promoStreak",
+      "label": "promoStreakService",
+      "file": "src/main/services/promoStreakService.ts",
+      "group": "svc.promo",
+      "lane": "services",
+      "kind": "module",
+      "desc": "Tracks consecutive-day promo delivery streaks for the lineup view.",
+      "loc": 125,
+      "deps": 0
+    },
+    {
+      "id": "svc.heldFileCleanup",
+      "label": "heldFileCleanup",
+      "file": "src/main/services/heldFileCleanup.ts",
+      "group": "svc.promo",
+      "lane": "services",
+      "kind": "module",
+      "desc": "Deletes a removed promo's copies, only ever inside the holding folder.",
+      "loc": 41,
+      "deps": 2
+    },
+    {
+      "id": "svc.promoMixReview",
+      "label": "promoMixReview",
+      "file": "src/main/services/promoMixReview.ts",
+      "group": "svc.promo",
+      "lane": "services",
+      "kind": "module",
+      "desc": "Automated review of a promo tag mix — decides pass or flag before auto-approve.",
+      "loc": 470,
+      "deps": 1,
+      "sharedTypes": true
+    },
+    {
+      "id": "svc.proofGen",
+      "label": "proofOfAiringGenerator",
+      "file": "src/main/services/reports/proofOfAiringGenerator.ts",
+      "group": "svc.reports",
+      "lane": "services",
+      "kind": "module",
+      "desc": "Renders proof-of-airing affidavits to PDF via pdfkit.",
+      "loc": 246,
+      "deps": 1
+    },
+    {
+      "id": "svc.invoiceGen",
+      "label": "billingInvoiceGenerator",
+      "file": "src/main/services/reports/billingInvoiceGenerator.ts",
+      "group": "svc.reports",
+      "lane": "services",
+      "kind": "module",
+      "desc": "Renders billing invoices; counter seeded from the DB, never hardcoded.",
+      "loc": 331,
+      "deps": 2
+    },
+    {
+      "id": "svc.parserRegistry",
+      "label": "parserRegistry",
+      "file": "src/main/services/parsers/parserRegistry.ts",
+      "group": "svc.reports",
+      "lane": "services",
+      "kind": "module",
+      "desc": "Dispatches a log file to the right automation-system parser.",
+      "loc": 34,
+      "deps": 2
+    },
+    {
+      "id": "svc.imediaParser",
+      "label": "iMediaTouchParser",
+      "file": "src/main/services/parsers/iMediaTouchParser.ts",
+      "group": "svc.reports",
+      "lane": "services",
+      "kind": "module",
+      "desc": "Parses iMediaTouch airing logs into normalized report rows.",
+      "loc": 394,
+      "deps": 1
+    },
+    {
+      "id": "svc.musicImport",
+      "label": "musicCsvImporter",
+      "file": "src/main/services/musicLibrary/musicCsvImporter.ts",
+      "group": "svc.music",
+      "lane": "services",
+      "kind": "module",
+      "desc": "Imports a music scheduler CSV into the track table.",
+      "loc": 258,
+      "deps": 4
+    },
+    {
+      "id": "svc.csvUtils",
+      "label": "csvUtils",
+      "file": "src/main/services/musicLibrary/csvUtils.ts",
+      "group": "svc.music",
+      "lane": "services",
+      "kind": "module",
+      "desc": "Delimiter sniffing and row parsing for imported CSVs.",
+      "loc": 155,
+      "deps": 0
+    },
+    {
+      "id": "svc.mappingPresets",
+      "label": "mappingPresets",
+      "file": "src/main/services/musicLibrary/mappingPresets.ts",
+      "group": "svc.music",
+      "lane": "services",
+      "kind": "module",
+      "desc": "Known column layouts for common music scheduling systems.",
+      "loc": 125,
+      "deps": 2
+    },
+    {
+      "id": "svc.email",
+      "label": "emailService",
+      "file": "src/main/services/emailService.ts",
+      "group": "svc.core",
+      "lane": "services",
+      "kind": "module",
+      "desc": "nodemailer transport. Recipients are native JSON arrays; parseRecipients tolerates the legacy string form.",
+      "loc": 437,
+      "deps": 2,
+      "sharedTypes": true
+    },
+    {
+      "id": "svc.calendar",
+      "label": "calendarService",
+      "file": "src/main/services/calendarService.ts",
+      "group": "svc.core",
+      "lane": "services",
+      "kind": "module",
+      "desc": "Expected-airing computation from per-day schedules; backs the calendar and lineup.",
+      "loc": 363,
+      "deps": 4,
+      "sharedTypes": true
+    },
+    {
+      "id": "svc.metadataTokens",
+      "label": "metadataTokens",
+      "file": "src/main/services/metadataTokens.ts",
+      "group": "svc.core",
+      "lane": "services",
+      "kind": "module",
+      "desc": "Token vocabulary and substitution shared by metadata injection and the editor preview.",
+      "loc": 155,
+      "deps": 0
+    },
+    {
+      "id": "svc.logIndex",
+      "label": "logIndexService",
+      "file": "src/main/services/logIndexService.ts",
+      "group": "svc.core",
+      "lane": "services",
+      "kind": "module",
+      "desc": "Indexes automation logs into the reports table for querying.",
+      "loc": 195,
+      "deps": 4
+    },
+    {
+      "id": "svc.patternEngine",
+      "label": "patternEngine",
+      "file": "src/main/services/patternEngine.ts",
+      "group": "svc.core",
+      "lane": "services",
+      "kind": "module",
+      "desc": "Legacy filename pattern inference over a sample of listings.",
+      "loc": 545,
+      "deps": 1,
+      "sharedTypes": true
+    },
+    {
+      "id": "svc.intelligentPattern",
+      "label": "intelligentPatternDetector",
+      "file": "src/main/services/intelligentPatternDetector.ts",
+      "group": "svc.core",
+      "lane": "services",
+      "kind": "module",
+      "desc": "Newer detector returning confidence and token breakdown alongside the pattern.",
+      "loc": 459,
+      "deps": 1,
+      "sharedTypes": true
+    },
+    {
+      "id": "svc.profileTransfer",
+      "label": "profileTransferService",
+      "file": "src/main/services/profileTransferService.ts",
+      "group": "svc.core",
+      "lane": "services",
+      "kind": "module",
+      "desc": "Profile export/import bundles for moving a show between installs.",
+      "loc": 149,
+      "deps": 1,
+      "sharedTypes": true
+    },
+    {
+      "id": "svc.startup",
+      "label": "startupService",
+      "file": "src/main/services/startupService.ts",
+      "group": "svc.platform",
+      "lane": "services",
+      "kind": "module",
+      "desc": "Resolves and applies launch-at-login and keep-awake settings.",
+      "loc": 170,
+      "deps": 2
+    },
+    {
+      "id": "svc.autoStart",
+      "label": "windowsAutoStart",
+      "file": "src/main/services/windowsAutoStart.ts",
+      "group": "svc.platform",
+      "lane": "services",
+      "kind": "module",
+      "desc": "Writes the Windows Run key; quoting matters for paths with spaces.",
+      "loc": 129,
+      "deps": 0
+    },
+    {
+      "id": "svc.update",
+      "label": "updateService",
+      "file": "src/main/services/updateService.ts",
+      "group": "svc.platform",
+      "lane": "services",
+      "kind": "module",
+      "desc": "electron-updater polling with the overnight install gate.",
+      "loc": 342,
+      "deps": 5
+    },
+    {
+      "id": "svc.updateWindow",
+      "label": "updateWindow",
+      "file": "src/main/services/updateWindow.ts",
+      "group": "svc.platform",
+      "lane": "services",
+      "kind": "module",
+      "desc": "Computes whether now falls inside the permitted install window.",
+      "loc": 130,
+      "deps": 0
+    },
+    {
+      "id": "svc.updateProgress",
+      "label": "updateProgress",
+      "file": "src/main/services/updateProgress.ts",
+      "group": "svc.platform",
+      "lane": "services",
+      "kind": "module",
+      "desc": "Honest progress for an update download, and when a re-check may start.",
+      "loc": 85,
+      "deps": 0
+    },
+    {
+      "id": "svc.jobExport",
+      "label": "jobExportService",
+      "file": "src/main/services/jobExportService.ts",
+      "group": "svc.platform",
+      "lane": "services",
+      "kind": "module",
+      "desc": "Bounded CSV export of job history, used manually and by the nightly task.",
+      "loc": 90,
+      "deps": 1
+    },
+    {
+      "id": "svc.index",
+      "label": "index (barrel)",
+      "file": "src/main/services/index.ts",
+      "group": "svc.platform",
+      "lane": "services",
+      "kind": "module",
+      "desc": "Barrel re-exporting getEmailService. Currently unreferenced: callers import the concrete service modules.",
+      "loc": 5,
+      "deps": 0,
+      "unused": true
+    },
+    {
+      "id": "db.connection",
+      "label": "connection",
+      "file": "src/main/database/connection.ts",
+      "group": "db.core",
+      "lane": "database",
+      "kind": "module",
+      "desc": "better-sqlite3 singleton; falls back to a stub that packaged builds refuse to run on.",
+      "loc": 745,
+      "deps": 1
+    },
+    {
+      "id": "db.migrator",
+      "label": "migrator",
+      "file": "src/main/database/migrator.ts",
+      "group": "db.core",
+      "lane": "database",
+      "kind": "module",
+      "desc": "Forward-only schema migrations run at connection open.",
+      "loc": 303,
+      "deps": 0
+    },
+    {
+      "id": "db.index",
+      "label": "index",
+      "file": "src/main/database/index.ts",
+      "group": "db.core",
+      "lane": "database",
+      "kind": "module",
+      "desc": "Public database surface: connection plus namespaced repositories.",
+      "loc": 38,
+      "deps": 0
+    },
+    {
+      "id": "db.legacy",
+      "label": "db",
+      "file": "src/main/database/db.ts",
+      "group": "db.core",
+      "lane": "database",
+      "kind": "module",
+      "desc": "Deprecated re-export shim; main/index.ts still imports loadProfiles from here.",
+      "loc": 8,
+      "deps": 0,
+      "deprecated": true
+    },
+    {
+      "id": "db.profileRepositoryLegacy",
+      "label": "profileRepository",
+      "file": "src/main/database/profileRepository.ts",
+      "group": "db.core",
+      "lane": "database",
+      "kind": "module",
+      "desc": "Test-only CRUD taking an injected Database, for in-memory suites. Imported solely by test/.",
+      "loc": 173,
+      "deps": 1,
+      "testOnly": true,
+      "sharedTypes": true
+    },
+    {
+      "id": "db.repo.profile",
+      "label": "profileRepo",
+      "file": "src/main/database/repositories/profileRepo.ts",
+      "group": "db.repo",
+      "lane": "database",
+      "kind": "module",
+      "desc": "Show profile persistence; encrypts credentials through secretStore.",
+      "loc": 217,
+      "deps": 3,
+      "sharedTypes": true
+    },
+    {
+      "id": "db.repo.job",
+      "label": "jobRepo",
+      "file": "src/main/database/repositories/jobRepo.ts",
+      "group": "db.repo",
+      "lane": "database",
+      "kind": "module",
+      "desc": "Job rows, retention pruning, and stale in-flight reset after a crash.",
+      "loc": 379,
+      "deps": 2,
+      "sharedTypes": true
+    },
+    {
+      "id": "db.repo.history",
+      "label": "historyRepo",
+      "file": "src/main/database/repositories/historyRepo.ts",
+      "group": "db.repo",
+      "lane": "database",
+      "kind": "module",
+      "desc": "Download history — the dedupe key that stops re-ingesting a file.",
+      "loc": 216,
+      "deps": 2,
+      "sharedTypes": true
+    },
+    {
+      "id": "db.repo.tagReview",
+      "label": "tagReviewRepo",
+      "file": "src/main/database/repositories/tagReviewRepo.ts",
+      "group": "db.repo",
+      "lane": "database",
+      "kind": "module",
+      "desc": "Stored tag-mix reviews and each show's accepted-promo baseline.",
+      "loc": 234,
+      "deps": 3,
+      "sharedTypes": true
+    },
+    {
+      "id": "db.repo.release",
+      "label": "releaseQueueRepo",
+      "file": "src/main/database/repositories/releaseQueueRepo.ts",
+      "group": "db.repo",
+      "lane": "database",
+      "kind": "module",
+      "desc": "Files held for a scheduled airtime and their release state.",
+      "loc": 192,
+      "deps": 0
+    },
+    {
+      "id": "db.repo.invoice",
+      "label": "invoiceRepo",
+      "file": "src/main/database/repositories/invoiceRepo.ts",
+      "group": "db.repo",
+      "lane": "database",
+      "kind": "module",
+      "desc": "Invoice records; supplies the seeded invoice counter.",
+      "loc": 135,
+      "deps": 2,
+      "sharedTypes": true
+    },
+    {
+      "id": "db.repo.report",
+      "label": "reportRepo",
+      "file": "src/main/database/repositories/reportRepo.ts",
+      "group": "db.repo",
+      "lane": "database",
+      "kind": "module",
+      "desc": "Indexed automation log rows backing proof-of-airing.",
+      "loc": 390,
+      "deps": 2
+    },
+    {
+      "id": "db.repo.musicTrack",
+      "label": "musicTrackRepo",
+      "file": "src/main/database/repositories/musicTrackRepo.ts",
+      "group": "db.repo",
+      "lane": "database",
+      "kind": "module",
+      "desc": "Imported music library tracks.",
+      "loc": 248,
+      "deps": 2
+    },
+    {
+      "id": "db.repo.weatherDelivery",
+      "label": "weatherDeliveryRepo",
+      "file": "src/main/database/repositories/weatherDeliveryRepo.ts",
+      "group": "db.repo",
+      "lane": "database",
+      "kind": "module",
+      "desc": "Weather take delivery log, keyed by daypart and date.",
+      "loc": 78,
+      "deps": 1
+    },
+    {
+      "id": "util.logger",
+      "label": "logger",
+      "file": "src/main/utils/logger.ts",
+      "group": "util",
+      "lane": "util",
+      "kind": "module",
+      "desc": "electron-log wrapper; the single logging entry point for main.",
+      "loc": 65,
+      "deps": 1
+    },
+    {
+      "id": "util.captureConsole",
+      "label": "captureConsole",
+      "file": "src/main/utils/captureConsole.ts",
+      "group": "util",
+      "lane": "util",
+      "kind": "module",
+      "desc": "Routes stray console.* calls into electron-log so poller output is not lost.",
+      "loc": 85,
+      "deps": 0
+    },
+    {
+      "id": "util.errorHandler",
+      "label": "errorHandler",
+      "file": "src/main/utils/errorHandler.ts",
+      "group": "util",
+      "lane": "util",
+      "kind": "module",
+      "desc": "Process-level crash handlers, registered before anything else can throw.",
+      "loc": 139,
+      "deps": 3
+    },
+    {
+      "id": "util.errorReportGate",
+      "label": "errorReportGate",
+      "file": "src/main/utils/errorReportGate.ts",
+      "group": "util",
+      "lane": "util",
+      "kind": "module",
+      "desc": "Rate-limits crash emails so one failure loop cannot flood the inbox.",
+      "loc": 87,
+      "deps": 0
+    },
+    {
+      "id": "util.secretStore",
+      "label": "secretStore",
+      "file": "src/main/utils/secretStore.ts",
+      "group": "util",
+      "lane": "util",
+      "kind": "module",
+      "desc": "safeStorage encryption for credentials at rest, with legacy plaintext upgrade.",
+      "loc": 73,
+      "deps": 0
+    },
+    {
+      "id": "util.settingsFile",
+      "label": "settingsFile",
+      "file": "src/main/utils/settingsFile.ts",
+      "group": "util",
+      "lane": "util",
+      "kind": "module",
+      "desc": "Reads and writes userData/settings.json, tolerating a missing or corrupt file.",
+      "loc": 80,
+      "deps": 0
+    },
+    {
+      "id": "util.ffmpegBinary",
+      "label": "ffmpegBinary",
+      "file": "src/main/utils/ffmpegBinary.ts",
+      "group": "util",
+      "lane": "util",
+      "kind": "module",
+      "desc": "Resolves ffmpeg-static's binary out of app.asar into app.asar.unpacked so it can actually be spawned in a packaged build.",
+      "loc": 70,
+      "deps": 0
+    },
+    {
+      "id": "util.audioDuration",
+      "label": "audioDuration",
+      "file": "src/main/utils/audioDuration.ts",
+      "group": "util",
+      "lane": "util",
+      "kind": "module",
+      "desc": "Reads an audio file's length with the bundled ffmpeg, so nothing (no ffprobe) has to be installed on the machine.",
+      "loc": 97,
+      "deps": 1
+    },
+    {
+      "id": "util.rendererTarget",
+      "label": "rendererTarget",
+      "file": "src/main/utils/rendererTarget.ts",
+      "group": "util",
+      "lane": "util",
+      "kind": "module",
+      "desc": "Decides whether the main window loads the electron-vite dev server or the bundled renderer; never guesses a port.",
+      "loc": 44,
+      "deps": 0
+    },
+    {
+      "id": "shared.types",
+      "label": "types",
+      "file": "src/shared/types.ts",
+      "group": "shared",
+      "lane": "shared",
+      "kind": "module",
+      "desc": "Core contracts — IShowProfile, job and activity shapes. Imported by 80 files, so its edges are shown as a badge rather than drawn.",
+      "loc": 1012,
+      "deps": 1
+    },
+    {
+      "id": "shared.weatherTypes",
+      "label": "weatherTypes",
+      "file": "src/shared/weatherTypes.ts",
+      "group": "shared",
+      "lane": "shared",
+      "kind": "module",
+      "desc": "Forecast, alert, and take shapes shared across the weather subsystem.",
+      "loc": 232,
+      "deps": 1,
+      "sharedTypes": true
+    },
+    {
+      "id": "shared.weatherDayparts",
+      "label": "weatherDayparts",
+      "file": "src/shared/weatherDayparts.ts",
+      "group": "shared",
+      "lane": "shared",
+      "kind": "module",
+      "desc": "Daypart definitions and the windows they cover.",
+      "loc": 152,
+      "deps": 1
+    },
+    {
+      "id": "shared.weatherAreaNames",
+      "label": "weatherAreaNames",
+      "file": "src/shared/weatherAreaNames.ts",
+      "group": "shared",
+      "lane": "shared",
+      "kind": "module",
+      "desc": "Spoken area nouns — county, parish, borough, municipio.",
+      "loc": 89,
+      "deps": 0
+    },
+    {
+      "id": "shared.reportTypes",
+      "label": "reportTypes",
+      "file": "src/shared/reportTypes.ts",
+      "group": "shared",
+      "lane": "shared",
+      "kind": "module",
+      "desc": "Report row and invoice contracts.",
+      "loc": 149,
+      "deps": 1,
+      "sharedTypes": true
+    },
+    {
+      "id": "shared.musicLibraryTypes",
+      "label": "musicLibraryTypes",
+      "file": "src/shared/musicLibraryTypes.ts",
+      "group": "shared",
+      "lane": "shared",
+      "kind": "module",
+      "desc": "Track and import-mapping contracts.",
+      "loc": 131,
+      "deps": 0
+    },
+    {
+      "id": "shared.anonymousCredentials",
+      "label": "anonymousCredentials",
+      "file": "src/shared/anonymousCredentials.ts",
+      "group": "shared",
+      "lane": "shared",
+      "kind": "module",
+      "desc": "Resolves a blank FTP username to \"anonymous\", shared by the browse modal and the transports.",
+      "loc": 23,
+      "deps": 0
+    },
+    {
+      "id": "shared.transferProgress",
+      "label": "transferProgress",
+      "file": "src/shared/transferProgress.ts",
+      "group": "shared",
+      "lane": "shared",
+      "kind": "module",
+      "desc": "Formats in-flight transfer progress (percent, rate, ETA) for the Mission Control activity row.",
+      "loc": 71,
+      "deps": 1
+    },
+    {
+      "id": "shared.formatCountdown",
+      "label": "formatCountdown",
+      "file": "src/shared/formatCountdown.ts",
+      "group": "shared",
+      "lane": "shared",
+      "kind": "module",
+      "desc": "Formats a seconds-until value as a short two-unit duration (45s, 5h 12m, 1w 2d) for status lines.",
+      "loc": 70,
+      "deps": 0
+    },
+    {
+      "id": "shared.history",
+      "label": "history",
+      "file": "src/shared/history.ts",
+      "group": "shared",
+      "lane": "shared",
+      "kind": "module",
+      "desc": "Pure history rules: job filtering, check-versus-operator comparison, release-name clash detection.",
+      "loc": 167,
+      "deps": 1,
+      "sharedTypes": true
+    },
+    {
+      "id": "shared.scheduleUtils",
+      "label": "scheduleUtils",
+      "file": "src/shared/scheduleUtils.ts",
+      "group": "shared",
+      "lane": "shared",
+      "kind": "module",
+      "desc": "Per-day schedule maths shared by main and renderer.",
+      "loc": 206,
+      "deps": 1,
+      "sharedTypes": true
+    },
+    {
+      "id": "shared.variantSeed",
+      "label": "variantSeed",
+      "file": "src/shared/variantSeed.ts",
+      "group": "shared",
+      "lane": "shared",
+      "kind": "module",
+      "desc": "Derives weather intro/sign-off variant from a script date and daypart.",
+      "loc": 97,
+      "deps": 1
+    }
+  ],
+  "edges": [
+    {
+      "from": "db.connection",
+      "to": "db.migrator",
+      "kind": "imports"
+    },
+    {
+      "from": "db.repo.history",
+      "to": "db.connection",
+      "kind": "imports"
+    },
+    {
+      "from": "db.repo.tagReview",
+      "to": "db.connection",
+      "kind": "imports"
+    },
+    {
+      "from": "engine.profileEngine",
+      "to": "engine.promoRestart",
+      "kind": "imports"
+    },
+    {
+      "from": "engine.promoRestart",
+      "to": "engine.fileTokenUtils",
+      "kind": "imports"
+    },
+    {
+      "from": "ipc.todo",
+      "to": "svc.heldFileCleanup",
+      "kind": "imports"
+    },
+    {
+      "from": "ipc.todo",
+      "to": "engine.holdingPath",
+      "kind": "imports"
+    },
+    {
+      "from": "svc.heldFileCleanup",
+      "to": "engine.holdingPath",
+      "kind": "imports"
+    },
+    {
+      "from": "ui.todo",
+      "to": "ui.util.promoActions",
+      "kind": "imports"
+    },
+    {
+      "from": "engine.profileEngine",
+      "to": "db.repo.tagReview",
+      "kind": "imports"
+    },
+    {
+      "from": "engine.profileEngine",
+      "to": "svc.promoMixReview",
+      "kind": "imports"
+    },
+    {
+      "from": "ipc.todo",
+      "to": "db.repo.tagReview",
+      "kind": "imports"
+    },
+    {
+      "from": "ipc.todo",
+      "to": "svc.promoMixReview",
+      "kind": "imports"
+    },
+    {
+      "from": "db.repo.invoice",
+      "to": "db.connection",
+      "kind": "imports"
+    },
+    {
+      "from": "db.repo.job",
+      "to": "db.connection",
+      "kind": "imports"
+    },
+    {
+      "from": "db.repo.musicTrack",
+      "to": "db.connection",
+      "kind": "imports"
+    },
+    {
+      "from": "db.repo.musicTrack",
+      "to": "shared.musicLibraryTypes",
+      "kind": "imports"
+    },
+    {
+      "from": "db.repo.profile",
+      "to": "db.connection",
+      "kind": "imports"
+    },
+    {
+      "from": "db.repo.profile",
+      "to": "util.secretStore",
+      "kind": "imports"
+    },
+    {
+      "from": "db.repo.report",
+      "to": "db.connection",
+      "kind": "imports"
+    },
+    {
+      "from": "db.repo.report",
+      "to": "shared.reportTypes",
+      "kind": "imports"
+    },
+    {
+      "from": "db.repo.weatherDelivery",
+      "to": "shared.weatherTypes",
+      "kind": "imports"
+    },
+    {
+      "from": "engine.ftpPoller",
+      "to": "svc.ftp",
+      "kind": "imports"
+    },
+    {
+      "from": "engine.ftpPoller",
+      "to": "db.connection",
+      "kind": "imports"
+    },
+    {
+      "from": "engine.ftpPoller",
+      "to": "db.repo.history",
+      "kind": "imports"
+    },
+    {
+      "from": "engine.ftpPoller",
+      "to": "db.repo.release",
+      "kind": "imports"
+    },
+    {
+      "from": "engine.ftpPoller",
+      "to": "engine.fileTokenUtils",
+      "kind": "imports"
+    },
+    {
+      "from": "engine.holdingTemplate",
+      "to": "engine.fileTokenUtils",
+      "kind": "imports"
+    },
+    {
+      "from": "engine.jobQueue",
+      "to": "db.repo.job",
+      "kind": "imports"
+    },
+    {
+      "from": "engine.jobQueue",
+      "to": "svc.email",
+      "kind": "imports"
+    },
+    {
+      "from": "engine.metadata",
+      "to": "svc.metadataTokens",
+      "kind": "imports"
+    },
+    {
+      "from": "engine.processing",
+      "to": "engine.audioChain",
+      "kind": "imports"
+    },
+    {
+      "from": "engine.profileEngine",
+      "to": "db.connection",
+      "kind": "imports"
+    },
+    {
+      "from": "engine.profileEngine",
+      "to": "db.repo.profile",
+      "kind": "imports"
+    },
+    {
+      "from": "engine.profileEngine",
+      "to": "shared.scheduleUtils",
+      "kind": "imports"
+    },
+    {
+      "from": "engine.profileEngine",
+      "to": "engine.metadata",
+      "kind": "imports"
+    },
+    {
+      "from": "engine.profileEngine",
+      "to": "engine.promoMetadata",
+      "kind": "imports"
+    },
+    {
+      "from": "engine.profileEngine",
+      "to": "engine.processing",
+      "kind": "imports"
+    },
+    {
+      "from": "engine.profileEngine",
+      "to": "engine.watcher",
+      "kind": "imports"
+    },
+    {
+      "from": "engine.profileEngine",
+      "to": "engine.jobQueue",
+      "kind": "imports"
+    },
+    {
+      "from": "engine.profileEngine",
+      "to": "engine.ftpPoller",
+      "kind": "imports"
+    },
+    {
+      "from": "engine.profileEngine",
+      "to": "engine.fileTokenUtils",
+      "kind": "imports"
+    },
+    {
+      "from": "engine.profileEngine",
+      "to": "db.repo.history",
+      "kind": "imports"
+    },
+    {
+      "from": "engine.profileEngine",
+      "to": "engine.releaseScheduler",
+      "kind": "imports"
+    },
+    {
+      "from": "engine.profileEngine",
+      "to": "svc.promoTag",
+      "kind": "imports"
+    },
+    {
+      "from": "engine.releaseScheduler",
+      "to": "db.connection",
+      "kind": "imports"
+    },
+    {
+      "from": "engine.releaseScheduler",
+      "to": "util.logger",
+      "kind": "imports"
+    },
+    {
+      "from": "engine.releaseScheduler",
+      "to": "svc.email",
+      "kind": "imports"
+    },
+    {
+      "from": "engine.releaseScheduler",
+      "to": "engine.fileTokenUtils",
+      "kind": "imports"
+    },
+    {
+      "from": "engine.releaseScheduler",
+      "to": "engine.holdingPath",
+      "kind": "imports"
+    },
+    {
+      "from": "engine.releaseScheduler",
+      "to": "shared.scheduleUtils",
+      "kind": "imports"
+    },
+    {
+      "from": "engine.releaseScheduler",
+      "to": "db.repo.profile",
+      "kind": "imports"
+    },
+    {
+      "from": "engine.watcher",
+      "to": "engine.fileTokenUtils",
+      "kind": "imports"
+    },
+    {
+      "from": "engine.watcher",
+      "to": "db.connection",
+      "kind": "imports"
+    },
+    {
+      "from": "app.main",
+      "to": "ipc.handlers",
+      "kind": "imports"
+    },
+    {
+      "from": "app.main",
+      "to": "ipc.engine",
+      "kind": "imports"
+    },
+    {
+      "from": "app.main",
+      "to": "ipc.profile",
+      "kind": "imports"
+    },
+    {
+      "from": "app.main",
+      "to": "ipc.calendar",
+      "kind": "imports"
+    },
+    {
+      "from": "app.main",
+      "to": "ipc.email",
+      "kind": "imports"
+    },
+    {
+      "from": "app.main",
+      "to": "ipc.todo",
+      "kind": "imports"
+    },
+    {
+      "from": "app.main",
+      "to": "db.legacy",
+      "kind": "imports"
+    },
+    {
+      "from": "app.main",
+      "to": "db.index",
+      "kind": "imports"
+    },
+    {
+      "from": "app.main",
+      "to": "engine.profileEngine",
+      "kind": "imports"
+    },
+    {
+      "from": "app.main",
+      "to": "util.errorHandler",
+      "kind": "imports"
+    },
+    {
+      "from": "app.main",
+      "to": "engine.releaseScheduler",
+      "kind": "imports"
+    },
+    {
+      "from": "app.main",
+      "to": "db.repo.job",
+      "kind": "imports"
+    },
+    {
+      "from": "app.main",
+      "to": "db.repo.profile",
+      "kind": "imports"
+    },
+    {
+      "from": "app.main",
+      "to": "util.secretStore",
+      "kind": "imports"
+    },
+    {
+      "from": "app.main",
+      "to": "svc.jobExport",
+      "kind": "imports"
+    },
+    {
+      "from": "app.main",
+      "to": "svc.ftp",
+      "kind": "imports"
+    },
+    {
+      "from": "app.main",
+      "to": "svc.sftp",
+      "kind": "imports"
+    },
+    {
+      "from": "app.main",
+      "to": "svc.startup",
+      "kind": "imports"
+    },
+    {
+      "from": "app.main",
+      "to": "util.settingsFile",
+      "kind": "imports"
+    },
+    {
+      "from": "app.main",
+      "to": "util.rendererTarget",
+      "kind": "imports"
+    },
+    {
+      "from": "app.main",
+      "to": "util.ffmpegBinary",
+      "kind": "imports"
+    },
+    {
+      "from": "engine.profileEngine",
+      "to": "shared.transferProgress",
+      "kind": "imports"
+    },
+    {
+      "from": "shared.transferProgress",
+      "to": "shared.formatCountdown",
+      "kind": "imports"
+    },
+    {
+      "from": "engine.profileEngine",
+      "to": "shared.formatCountdown",
+      "kind": "imports"
+    },
+    {
+      "from": "svc.ftp",
+      "to": "shared.anonymousCredentials",
+      "kind": "imports"
+    },
+    {
+      "from": "engine.ftpPoller",
+      "to": "shared.anonymousCredentials",
+      "kind": "imports"
+    },
+    {
+      "from": "svc.ftp",
+      "to": "svc.keyedMutex",
+      "kind": "imports"
+    },
+    {
+      "from": "svc.sftp",
+      "to": "svc.keyedMutex",
+      "kind": "imports"
+    },
+    {
+      "from": "ipc.engine",
+      "to": "engine.retrigger",
+      "kind": "imports"
+    },
+    {
+      "from": "engine.processing",
+      "to": "util.ffmpegBinary",
+      "kind": "imports"
+    },
+    {
+      "from": "svc.promoTag",
+      "to": "util.ffmpegBinary",
+      "kind": "imports"
+    },
+    {
+      "from": "svc.vad",
+      "to": "util.ffmpegBinary",
+      "kind": "imports"
+    },
+    {
+      "from": "app.main",
+      "to": "svc.update",
+      "kind": "imports"
+    },
+    {
+      "from": "ipc.calendar",
+      "to": "svc.calendar",
+      "kind": "imports"
+    },
+    {
+      "from": "ipc.dayDiag",
+      "to": "engine.fileTokenUtils",
+      "kind": "imports"
+    },
+    {
+      "from": "ipc.dialog",
+      "to": "util.logger",
+      "kind": "imports"
+    },
+    {
+      "from": "ipc.dialog",
+      "to": "svc.promoTag",
+      "kind": "imports"
+    },
+    {
+      "from": "ipc.dialog",
+      "to": "db.connection",
+      "kind": "imports"
+    },
+    {
+      "from": "ipc.dialog",
+      "to": "util.secretStore",
+      "kind": "imports"
+    },
+    {
+      "from": "ipc.email",
+      "to": "util.logger",
+      "kind": "imports"
+    },
+    {
+      "from": "ipc.email",
+      "to": "svc.email",
+      "kind": "imports"
+    },
+    {
+      "from": "ipc.email",
+      "to": "util.secretStore",
+      "kind": "imports"
+    },
+    {
+      "from": "ipc.engine",
+      "to": "util.logger",
+      "kind": "imports"
+    },
+    {
+      "from": "ipc.engine",
+      "to": "db.connection",
+      "kind": "imports"
+    },
+    {
+      "from": "ipc.engine",
+      "to": "db.repo.history",
+      "kind": "imports"
+    },
+    {
+      "from": "ipc.engine",
+      "to": "db.repo.profile",
+      "kind": "imports"
+    },
+    {
+      "from": "ipc.engine",
+      "to": "engine.fileTokenUtils",
+      "kind": "imports"
+    },
+    {
+      "from": "ipc.engine",
+      "to": "ipc.dayDiag",
+      "kind": "imports"
+    },
+    {
+      "from": "ipc.ftpBrowser",
+      "to": "svc.ftp",
+      "kind": "imports"
+    },
+    {
+      "from": "ipc.ftpBrowser",
+      "to": "svc.sftp",
+      "kind": "imports"
+    },
+    {
+      "from": "ipc.ftpBrowser",
+      "to": "svc.patternEngine",
+      "kind": "imports"
+    },
+    {
+      "from": "ipc.index",
+      "to": "ipc.profile",
+      "kind": "imports"
+    },
+    {
+      "from": "ipc.index",
+      "to": "ipc.dialog",
+      "kind": "imports"
+    },
+    {
+      "from": "ipc.index",
+      "to": "ipc.job",
+      "kind": "imports"
+    },
+    {
+      "from": "ipc.index",
+      "to": "ipc.engine",
+      "kind": "imports"
+    },
+    {
+      "from": "ipc.index",
+      "to": "ipc.ftpBrowser",
+      "kind": "imports"
+    },
+    {
+      "from": "ipc.index",
+      "to": "ipc.pattern",
+      "kind": "imports"
+    },
+    {
+      "from": "ipc.index",
+      "to": "ipc.report",
+      "kind": "imports"
+    },
+    {
+      "from": "ipc.index",
+      "to": "ipc.music",
+      "kind": "imports"
+    },
+    {
+      "from": "ipc.index",
+      "to": "ipc.weather",
+      "kind": "imports"
+    },
+    {
+      "from": "ipc.index",
+      "to": "ipc.startup",
+      "kind": "imports"
+    },
+    {
+      "from": "ipc.index",
+      "to": "ipc.update",
+      "kind": "imports"
+    },
+    {
+      "from": "ipc.job",
+      "to": "db.repo.job",
+      "kind": "imports"
+    },
+    {
+      "from": "ipc.job",
+      "to": "db.repo.history",
+      "kind": "imports"
+    },
+    {
+      "from": "ipc.job",
+      "to": "db.connection",
+      "kind": "imports"
+    },
+    {
+      "from": "ipc.job",
+      "to": "svc.jobExport",
+      "kind": "imports"
+    },
+    {
+      "from": "ipc.music",
+      "to": "util.logger",
+      "kind": "imports"
+    },
+    {
+      "from": "ipc.music",
+      "to": "svc.musicImport",
+      "kind": "imports"
+    },
+    {
+      "from": "ipc.music",
+      "to": "db.repo.musicTrack",
+      "kind": "imports"
+    },
+    {
+      "from": "ipc.pattern",
+      "to": "util.logger",
+      "kind": "imports"
+    },
+    {
+      "from": "ipc.pattern",
+      "to": "svc.intelligentPattern",
+      "kind": "imports"
+    },
+    {
+      "from": "ipc.profile",
+      "to": "util.logger",
+      "kind": "imports"
+    },
+    {
+      "from": "ipc.profile",
+      "to": "db.index",
+      "kind": "imports"
+    },
+    {
+      "from": "ipc.profile",
+      "to": "db.repo.profile",
+      "kind": "imports"
+    },
+    {
+      "from": "ipc.profile",
+      "to": "engine.releaseScheduler",
+      "kind": "imports"
+    },
+    {
+      "from": "ipc.profile",
+      "to": "svc.profileTransfer",
+      "kind": "imports"
+    },
+    {
+      "from": "ipc.report",
+      "to": "util.logger",
+      "kind": "imports"
+    },
+    {
+      "from": "ipc.report",
+      "to": "svc.logIndex",
+      "kind": "imports"
+    },
+    {
+      "from": "ipc.report",
+      "to": "svc.proofGen",
+      "kind": "imports"
+    },
+    {
+      "from": "ipc.report",
+      "to": "svc.invoiceGen",
+      "kind": "imports"
+    },
+    {
+      "from": "ipc.report",
+      "to": "db.repo.profile",
+      "kind": "imports"
+    },
+    {
+      "from": "ipc.report",
+      "to": "db.repo.report",
+      "kind": "imports"
+    },
+    {
+      "from": "ipc.report",
+      "to": "shared.reportTypes",
+      "kind": "imports"
+    },
+    {
+      "from": "ipc.startup",
+      "to": "util.logger",
+      "kind": "imports"
+    },
+    {
+      "from": "ipc.startup",
+      "to": "util.settingsFile",
+      "kind": "imports"
+    },
+    {
+      "from": "ipc.startup",
+      "to": "svc.startup",
+      "kind": "imports"
+    },
+    {
+      "from": "ipc.todo",
+      "to": "db.connection",
+      "kind": "imports"
+    },
+    {
+      "from": "ipc.todo",
+      "to": "util.logger",
+      "kind": "imports"
+    },
+    {
+      "from": "ipc.todo",
+      "to": "svc.promoTag",
+      "kind": "imports"
+    },
+    {
+      "from": "ipc.todo",
+      "to": "db.repo.profile",
+      "kind": "imports"
+    },
+    {
+      "from": "ipc.todo",
+      "to": "engine.metadata",
+      "kind": "imports"
+    },
+    {
+      "from": "ipc.todo",
+      "to": "engine.promoMetadata",
+      "kind": "imports"
+    },
+    {
+      "from": "ipc.todo",
+      "to": "engine.fileTokenUtils",
+      "kind": "imports"
+    },
+    {
+      "from": "ipc.todo",
+      "to": "ipc.lineup",
+      "kind": "imports"
+    },
+    {
+      "from": "ipc.todo",
+      "to": "svc.promoStreak",
+      "kind": "imports"
+    },
+    {
+      "from": "ipc.todo",
+      "to": "engine.holdingTemplate",
+      "kind": "imports"
+    },
+    {
+      "from": "ipc.todo",
+      "to": "engine.releaseScheduler",
+      "kind": "imports"
+    },
+    {
+      "from": "ipc.update",
+      "to": "util.logger",
+      "kind": "imports"
+    },
+    {
+      "from": "ipc.update",
+      "to": "util.settingsFile",
+      "kind": "imports"
+    },
+    {
+      "from": "ipc.update",
+      "to": "svc.update",
+      "kind": "imports"
+    },
+    {
+      "from": "ipc.update",
+      "to": "svc.updateWindow",
+      "kind": "imports"
+    },
+    {
+      "from": "ipc.weather",
+      "to": "util.logger",
+      "kind": "imports"
+    },
+    {
+      "from": "ipc.weather",
+      "to": "db.connection",
+      "kind": "imports"
+    },
+    {
+      "from": "ipc.weather",
+      "to": "engine.processing",
+      "kind": "imports"
+    },
+    {
+      "from": "ipc.weather",
+      "to": "engine.metadata",
+      "kind": "imports"
+    },
+    {
+      "from": "ipc.weather",
+      "to": "svc.nws",
+      "kind": "imports"
+    },
+    {
+      "from": "ipc.weather",
+      "to": "svc.scriptComposer",
+      "kind": "imports"
+    },
+    {
+      "from": "ipc.weather",
+      "to": "svc.weatherFinalize",
+      "kind": "imports"
+    },
+    {
+      "from": "ipc.weather",
+      "to": "shared.weatherDayparts",
+      "kind": "imports"
+    },
+    {
+      "from": "ipc.weather",
+      "to": "db.repo.weatherDelivery",
+      "kind": "imports"
+    },
+    {
+      "from": "ipc.weather",
+      "to": "shared.weatherTypes",
+      "kind": "imports"
+    },
+    {
+      "from": "bridge.preload",
+      "to": "shared.reportTypes",
+      "kind": "imports"
+    },
+    {
+      "from": "bridge.preload",
+      "to": "shared.musicLibraryTypes",
+      "kind": "imports"
+    },
+    {
+      "from": "bridge.preload",
+      "to": "shared.weatherTypes",
+      "kind": "imports"
+    },
+    {
+      "from": "svc.calendar",
+      "to": "db.connection",
+      "kind": "imports"
+    },
+    {
+      "from": "svc.calendar",
+      "to": "util.logger",
+      "kind": "imports"
+    },
+    {
+      "from": "svc.calendar",
+      "to": "shared.scheduleUtils",
+      "kind": "imports"
+    },
+    {
+      "from": "svc.email",
+      "to": "util.secretStore",
+      "kind": "imports"
+    },
+    {
+      "from": "svc.jobExport",
+      "to": "db.repo.job",
+      "kind": "imports"
+    },
+    {
+      "from": "svc.logIndex",
+      "to": "shared.reportTypes",
+      "kind": "imports"
+    },
+    {
+      "from": "svc.logIndex",
+      "to": "svc.parserRegistry",
+      "kind": "imports"
+    },
+    {
+      "from": "svc.logIndex",
+      "to": "db.repo.report",
+      "kind": "imports"
+    },
+    {
+      "from": "svc.logIndex",
+      "to": "db.repo.profile",
+      "kind": "imports"
+    },
+    {
+      "from": "svc.mappingPresets",
+      "to": "svc.csvUtils",
+      "kind": "imports"
+    },
+    {
+      "from": "svc.mappingPresets",
+      "to": "shared.musicLibraryTypes",
+      "kind": "imports"
+    },
+    {
+      "from": "svc.musicImport",
+      "to": "svc.csvUtils",
+      "kind": "imports"
+    },
+    {
+      "from": "svc.musicImport",
+      "to": "svc.mappingPresets",
+      "kind": "imports"
+    },
+    {
+      "from": "svc.musicImport",
+      "to": "db.repo.musicTrack",
+      "kind": "imports"
+    },
+    {
+      "from": "svc.musicImport",
+      "to": "shared.musicLibraryTypes",
+      "kind": "imports"
+    },
+    {
+      "from": "svc.imediaParser",
+      "to": "shared.reportTypes",
+      "kind": "imports"
+    },
+    {
+      "from": "svc.parserRegistry",
+      "to": "shared.reportTypes",
+      "kind": "imports"
+    },
+    {
+      "from": "svc.parserRegistry",
+      "to": "svc.imediaParser",
+      "kind": "imports"
+    },
+    {
+      "from": "svc.promoTag",
+      "to": "svc.vad",
+      "kind": "imports"
+    },
+    {
+      "from": "svc.promoTag",
+      "to": "svc.speechRecognizer",
+      "kind": "imports"
+    },
+    {
+      "from": "svc.speechRecognizer",
+      "to": "util.ffmpegBinary",
+      "kind": "imports"
+    },
+    {
+      "from": "engine.processing",
+      "to": "util.audioDuration",
+      "kind": "imports"
+    },
+    {
+      "from": "svc.promoTag",
+      "to": "util.audioDuration",
+      "kind": "imports"
+    },
+    {
+      "from": "util.audioDuration",
+      "to": "util.ffmpegBinary",
+      "kind": "imports"
+    },
+    {
+      "from": "svc.invoiceGen",
+      "to": "shared.reportTypes",
+      "kind": "imports"
+    },
+    {
+      "from": "svc.invoiceGen",
+      "to": "db.repo.invoice",
+      "kind": "imports"
+    },
+    {
+      "from": "svc.proofGen",
+      "to": "shared.reportTypes",
+      "kind": "imports"
+    },
+    {
+      "from": "svc.startup",
+      "to": "util.logger",
+      "kind": "imports"
+    },
+    {
+      "from": "svc.startup",
+      "to": "svc.autoStart",
+      "kind": "imports"
+    },
+    {
+      "from": "svc.update",
+      "to": "db.connection",
+      "kind": "imports"
+    },
+    {
+      "from": "svc.update",
+      "to": "util.logger",
+      "kind": "imports"
+    },
+    {
+      "from": "svc.update",
+      "to": "util.settingsFile",
+      "kind": "imports"
+    },
+    {
+      "from": "svc.update",
+      "to": "svc.updateWindow",
+      "kind": "imports"
+    },
+    {
+      "from": "svc.update",
+      "to": "svc.updateProgress",
+      "kind": "imports"
+    },
+    {
+      "from": "svc.weatherFinalize",
+      "to": "shared.weatherTypes",
+      "kind": "imports"
+    },
+    {
+      "from": "svc.nws",
+      "to": "util.logger",
+      "kind": "imports"
+    },
+    {
+      "from": "svc.nws",
+      "to": "shared.weatherTypes",
+      "kind": "imports"
+    },
+    {
+      "from": "svc.scriptComposer",
+      "to": "shared.weatherTypes",
+      "kind": "imports"
+    },
+    {
+      "from": "svc.scriptComposer",
+      "to": "shared.weatherAreaNames",
+      "kind": "imports"
+    },
+    {
+      "from": "util.errorHandler",
+      "to": "util.logger",
+      "kind": "imports"
+    },
+    {
+      "from": "util.errorHandler",
+      "to": "util.errorReportGate",
+      "kind": "imports"
+    },
+    {
+      "from": "util.errorHandler",
+      "to": "svc.email",
+      "kind": "imports"
+    },
+    {
+      "from": "util.logger",
+      "to": "util.captureConsole",
+      "kind": "imports"
+    },
+    {
+      "from": "ui.app",
+      "to": "ui.store.theme",
+      "kind": "imports"
+    },
+    {
+      "from": "ui.calendar",
+      "to": "svc.calendar",
+      "kind": "imports"
+    },
+    {
+      "from": "ui.music",
+      "to": "shared.musicLibraryTypes",
+      "kind": "imports"
+    },
+    {
+      "from": "ui.editor.metadata",
+      "to": "svc.metadataTokens",
+      "kind": "imports"
+    },
+    {
+      "from": "ui.editor.root",
+      "to": "ui.editor.source",
+      "kind": "imports"
+    },
+    {
+      "from": "ui.editor.root",
+      "to": "ui.editor.audio",
+      "kind": "imports"
+    },
+    {
+      "from": "ui.editor.root",
+      "to": "ui.editor.metadata",
+      "kind": "imports"
+    },
+    {
+      "from": "ui.editor.root",
+      "to": "ui.editor.export",
+      "kind": "imports"
+    },
+    {
+      "from": "ui.editor.root",
+      "to": "ui.editor.promo",
+      "kind": "imports"
+    },
+    {
+      "from": "ui.editor.root",
+      "to": "ui.editor.schedule",
+      "kind": "imports"
+    },
+    {
+      "from": "ui.editor.schedule",
+      "to": "shared.scheduleUtils",
+      "kind": "imports"
+    },
+    {
+      "from": "ui.reports",
+      "to": "shared.reportTypes",
+      "kind": "imports"
+    },
+    {
+      "from": "ui.settings",
+      "to": "ui.util.updatePoll",
+      "kind": "imports"
+    },
+    {
+      "from": "ui.todo",
+      "to": "ui.util.dayStatus",
+      "kind": "imports"
+    },
+    {
+      "from": "ui.calendar",
+      "to": "ui.util.dayStatus",
+      "kind": "imports"
+    },
+    {
+      "from": "ipc.lineup",
+      "to": "ui.util.dayStatus",
+      "kind": "imports"
+    },
+    {
+      "from": "ipc.todo",
+      "to": "svc.calendar",
+      "kind": "imports"
+    },
+    {
+      "from": "ui.todo",
+      "to": "shared.reportTypes",
+      "kind": "imports"
+    },
+    {
+      "from": "ui.todo",
+      "to": "svc.calendar",
+      "kind": "imports"
+    },
+    {
+      "from": "ui.todo",
+      "to": "shared.weatherTypes",
+      "kind": "imports"
+    },
+    {
+      "from": "ui.weather",
+      "to": "shared.weatherTypes",
+      "kind": "imports"
+    },
+    {
+      "from": "shared.types",
+      "to": "shared.reportTypes",
+      "kind": "imports"
+    },
+    {
+      "from": "shared.weatherDayparts",
+      "to": "shared.weatherTypes",
+      "kind": "imports"
+    },
+    {
+      "from": "ui.app",
+      "to": "bridge.preload",
+      "kind": "ipc"
+    },
+    {
+      "from": "ui.activity",
+      "to": "bridge.preload",
+      "kind": "ipc"
+    },
+    {
+      "from": "ui.calendar",
+      "to": "bridge.preload",
+      "kind": "ipc"
+    },
+    {
+      "from": "ui.invoices",
+      "to": "bridge.preload",
+      "kind": "ipc"
+    },
+    {
+      "from": "ui.music",
+      "to": "bridge.preload",
+      "kind": "ipc"
+    },
+    {
+      "from": "ui.profileList",
+      "to": "bridge.preload",
+      "kind": "ipc"
+    },
+    {
+      "from": "ui.reports",
+      "to": "bridge.preload",
+      "kind": "ipc"
+    },
+    {
+      "from": "ui.settings",
+      "to": "bridge.preload",
+      "kind": "ipc"
+    },
+    {
+      "from": "ui.todo",
+      "to": "bridge.preload",
+      "kind": "ipc"
+    },
+    {
+      "from": "ui.weather",
+      "to": "bridge.preload",
+      "kind": "ipc"
+    },
+    {
+      "from": "ui.editor.root",
+      "to": "bridge.preload",
+      "kind": "ipc"
+    },
+    {
+      "from": "ui.editor.source",
+      "to": "bridge.preload",
+      "kind": "ipc"
+    },
+    {
+      "from": "bridge.preload",
+      "to": "ipc.index",
+      "kind": "ipc"
+    },
+    {
+      "from": "ext.ftp",
+      "to": "svc.ftp",
+      "kind": "io"
+    },
+    {
+      "from": "ext.ftp",
+      "to": "svc.sftp",
+      "kind": "io"
+    },
+    {
+      "from": "ext.watch",
+      "to": "engine.watcher",
+      "kind": "io"
+    },
+    {
+      "from": "ext.nws",
+      "to": "svc.nws",
+      "kind": "io"
+    },
+    {
+      "from": "ext.mic",
+      "to": "ui.weather",
+      "kind": "io"
+    },
+    {
+      "from": "ext.imedia",
+      "to": "svc.logIndex",
+      "kind": "io"
+    },
+    {
+      "from": "ext.musiccsv",
+      "to": "svc.musicImport",
+      "kind": "io"
+    },
+    {
+      "from": "svc.vad",
+      "to": "ext.onnx",
+      "kind": "io"
+    },
+    {
+      "from": "engine.releaseScheduler",
+      "to": "ext.delivery",
+      "kind": "io"
+    },
+    {
+      "from": "svc.weatherFinalize",
+      "to": "ext.delivery",
+      "kind": "io"
+    },
+    {
+      "from": "svc.email",
+      "to": "ext.smtp",
+      "kind": "io"
+    },
+    {
+      "from": "svc.proofGen",
+      "to": "ext.pdf",
+      "kind": "io"
+    },
+    {
+      "from": "svc.invoiceGen",
+      "to": "ext.pdf",
+      "kind": "io"
+    },
+    {
+      "from": "svc.update",
+      "to": "ext.github",
+      "kind": "io"
+    },
+    {
+      "from": "engine.processing",
+      "to": "ext.ffmpeg",
+      "kind": "spawns"
+    },
+    {
+      "from": "ui.weather",
+      "to": "ui.util.backdropClose",
+      "kind": "imports"
+    },
+    {
+      "from": "ui.calendar",
+      "to": "ui.util.backdropClose",
+      "kind": "imports"
+    },
+    {
+      "from": "ui.todo",
+      "to": "ui.util.backdropClose",
+      "kind": "imports"
+    },
+    {
+      "from": "ui.editor.source",
+      "to": "ui.util.backdropClose",
+      "kind": "imports"
+    },
+    {
+      "from": "ui.weather",
+      "to": "ui.util.variantPool",
+      "kind": "imports"
+    },
+    {
+      "from": "ipc.weather",
+      "to": "shared.variantSeed",
+      "kind": "imports"
+    },
+    {
+      "from": "ipc.index",
+      "to": "ipc.history",
+      "kind": "imports"
+    },
+    {
+      "from": "ipc.history",
+      "to": "db.repo.job",
+      "kind": "imports"
+    },
+    {
+      "from": "ui.activity",
+      "to": "shared.history",
+      "kind": "imports"
+    },
+    {
+      "from": "ui.todo",
+      "to": "shared.history",
+      "kind": "imports"
+    },
+    {
+      "from": "ipc.history",
+      "to": "db.repo.tagReview",
+      "kind": "imports"
+    },
+    {
+      "from": "ipc.history",
+      "to": "db.repo.profile",
+      "kind": "imports"
+    }
+  ],
+  "flows": [
+    {
+      "id": "startup",
+      "label": "App startup",
+      "desc": "What happens between launching the exe and the engine actually watching for files.",
+      "steps": [
+        {
+          "node": "app.main",
+          "note": "Single-instance lock; a second copy would double-download and double-release."
+        },
+        {
+          "node": "db.connection",
+          "note": "Open SQLite. A packaged build on the stub driver quits with a dialog rather than running on partial persistence."
+        },
+        {
+          "node": "db.migrator",
+          "note": "Forward-only migrations bring the schema up to date."
+        },
+        {
+          "node": "db.repo.job",
+          "note": "resetStaleActiveJobs() fails anything the last crash left marked in-flight."
+        },
+        {
+          "node": "util.secretStore",
+          "note": "One-time upgrade encrypting any legacy plaintext credentials."
+        },
+        {
+          "node": "ipc.index",
+          "note": "registerAllHandlers() — every handler must be registered here or it silently will not exist."
+        },
+        {
+          "node": "engine.profileEngine",
+          "note": "Constructed after app-ready, because the poller needs app.getPath."
+        },
+        {
+          "node": "engine.watcher",
+          "note": "engine.start(allProfiles) registers watchers — resume() alone would not."
+        },
+        {
+          "node": "engine.ftpPoller",
+          "note": "Cron schedules established for every polling profile."
+        },
+        {
+          "node": "engine.releaseScheduler",
+          "note": "Hold-and-release timer starts ticking."
+        },
+        {
+          "node": "svc.update",
+          "note": "Updater starts last so it never delays ingest coming up."
+        }
+      ]
+    },
+    {
+      "id": "ftp-ingest",
+      "label": "FTP/SFTP ingest → air",
+      "desc": "The primary pipeline: a syndicated file appears on a remote server and ends up in the delivery folder.",
+      "steps": [
+        {
+          "node": "ext.ftp",
+          "note": "A new show file lands on the syndicator server."
+        },
+        {
+          "node": "engine.ftpPoller",
+          "note": "The cron tick lists the remote directory."
+        },
+        {
+          "node": "svc.ftp",
+          "note": "Pooled connection downloads the file."
+        },
+        {
+          "node": "db.repo.history",
+          "note": "Download history is the dedupe key — an already-seen file stops here."
+        },
+        {
+          "node": "engine.fileTokenUtils",
+          "note": "Airdate and tokens parsed out of the filename."
+        },
+        {
+          "node": "engine.profileEngine",
+          "note": "handleFileDetected routes it into the pipeline."
+        },
+        {
+          "node": "engine.jobQueue",
+          "note": "Queued under the concurrency limit; status persisted to the jobs table."
+        },
+        {
+          "node": "engine.processing",
+          "note": "FFmpeg normalizes, trims, and encodes."
+        },
+        {
+          "node": "ext.ffmpeg",
+          "note": "Bundled static binary, spawned per job."
+        },
+        {
+          "node": "engine.metadata",
+          "note": "BWF BEXT and CART chunks injected — WAV only."
+        },
+        {
+          "node": "engine.releaseScheduler",
+          "note": "Held until its scheduled airtime, or released immediately."
+        },
+        {
+          "node": "ext.delivery",
+          "note": "Final file lands where automation plays it from."
+        }
+      ]
+    },
+    {
+      "id": "watch-ingest",
+      "label": "Watched-folder ingest",
+      "desc": "The same pipeline entered from a local or UNC drop folder instead of a remote server.",
+      "steps": [
+        {
+          "node": "ext.watch",
+          "note": "A file is dropped into a watched directory."
+        },
+        {
+          "node": "engine.watcher",
+          "note": "chokidar fires once the file size has stopped changing."
+        },
+        {
+          "node": "engine.fileTokenUtils",
+          "note": "Filename parsed for airdate and tokens."
+        },
+        {
+          "node": "engine.profileEngine",
+          "note": "Same handleFileDetected entry point as the FTP path."
+        },
+        {
+          "node": "engine.jobQueue",
+          "note": "Queued identically from here on."
+        },
+        {
+          "node": "engine.processing",
+          "note": "FFmpeg chain."
+        },
+        {
+          "node": "engine.metadata",
+          "note": "Broadcast metadata injection."
+        }
+      ]
+    },
+    {
+      "id": "hold-release",
+      "label": "Hold & release",
+      "desc": "How a processed file waits for its airtime and then moves.",
+      "steps": [
+        {
+          "node": "engine.releaseScheduler",
+          "note": "Timer tick evaluates everything due."
+        },
+        {
+          "node": "db.repo.release",
+          "note": "Release queue rows carry the scheduled time and state."
+        },
+        {
+          "node": "engine.holdingPath",
+          "note": "Resolves where the held file is sitting."
+        },
+        {
+          "node": "ext.delivery",
+          "note": "File is moved into the delivery folder."
+        },
+        {
+          "node": "svc.email",
+          "note": "Optional notification that the release happened."
+        },
+        {
+          "node": "ext.smtp",
+          "note": "Sent through the configured SMTP server."
+        }
+      ]
+    },
+    {
+      "id": "promo",
+      "label": "Promo detect & tag",
+      "desc": "Detecting a promo inside an incoming file and tagging it as its own deliverable.",
+      "steps": [
+        {
+          "node": "engine.profileEngine",
+          "note": "checkForPromo runs against the main file."
+        },
+        {
+          "node": "svc.promoTag",
+          "note": "Promo boundaries identified."
+        },
+        {
+          "node": "svc.vad",
+          "note": "Silero voice-activity detection finds speech edges."
+        },
+        {
+          "node": "ext.onnx",
+          "note": "ONNX model executed through onnxruntime-node."
+        },
+        {
+          "node": "engine.promoMetadata",
+          "note": "Promo-specific metadata fields applied."
+        },
+        {
+          "node": "engine.metadata",
+          "note": "Written into the output alongside the base chunks."
+        }
+      ]
+    },
+    {
+      "id": "weather",
+      "label": "Weather recorder",
+      "desc": "Forecast to delivered weather take, including the mic capture that happens in the renderer.",
+      "steps": [
+        {
+          "node": "ui.weather",
+          "note": "Operator opens the recorder for a daypart."
+        },
+        {
+          "node": "bridge.preload",
+          "note": "Request crosses the contextBridge."
+        },
+        {
+          "node": "ipc.weather",
+          "note": "Handler coordinates the whole take."
+        },
+        {
+          "node": "ext.nws",
+          "note": "Gridpoint forecast and active alerts fetched."
+        },
+        {
+          "node": "svc.nws",
+          "note": "Response cached; county geometry resolved."
+        },
+        {
+          "node": "svc.scriptComposer",
+          "note": "Numerics become a spoken script — trends, precip timing, comfort, alerts."
+        },
+        {
+          "node": "ext.mic",
+          "note": "Operator records the take via getUserMedia."
+        },
+        {
+          "node": "svc.weatherFinalize",
+          "note": "Take finalized and named."
+        },
+        {
+          "node": "engine.processing",
+          "note": "Same FFmpeg chain as show audio."
+        },
+        {
+          "node": "engine.metadata",
+          "note": "Broadcast metadata injected."
+        },
+        {
+          "node": "db.repo.weatherDelivery",
+          "note": "Delivery logged against date and daypart."
+        },
+        {
+          "node": "ext.delivery",
+          "note": "Take lands in the delivery folder."
+        }
+      ]
+    },
+    {
+      "id": "proof-of-airing",
+      "label": "Proof-of-airing report",
+      "desc": "Turning station automation logs into an affidavit PDF.",
+      "steps": [
+        {
+          "node": "ui.reports",
+          "note": "Operator selects a profile and date range."
+        },
+        {
+          "node": "bridge.preload",
+          "note": "Crosses the bridge."
+        },
+        {
+          "node": "ipc.report",
+          "note": "Report handler orchestrates indexing and generation."
+        },
+        {
+          "node": "svc.logIndex",
+          "note": "Log files indexed into the reports table."
+        },
+        {
+          "node": "svc.parserRegistry",
+          "note": "Dispatches to the right automation-system parser."
+        },
+        {
+          "node": "svc.imediaParser",
+          "note": "iMediaTouch log rows normalized."
+        },
+        {
+          "node": "db.repo.report",
+          "note": "Normalized rows persisted and queried back."
+        },
+        {
+          "node": "svc.proofGen",
+          "note": "pdfkit renders the affidavit."
+        },
+        {
+          "node": "ext.pdf",
+          "note": "PDF written to disk."
+        }
+      ]
+    },
+    {
+      "id": "invoice",
+      "label": "Billing invoice",
+      "desc": "Generating a numbered invoice from airing records.",
+      "steps": [
+        {
+          "node": "ui.invoices",
+          "note": "Operator requests an invoice."
+        },
+        {
+          "node": "ipc.report",
+          "note": "Handled alongside the other report types."
+        },
+        {
+          "node": "svc.invoiceGen",
+          "note": "Invoice composed; counter seeded from the DB, never hardcoded to 1000."
+        },
+        {
+          "node": "db.repo.invoice",
+          "note": "Record persisted and the counter advanced."
+        },
+        {
+          "node": "ext.pdf",
+          "note": "PDF written to disk."
+        }
+      ]
+    },
+    {
+      "id": "music-import",
+      "label": "Music library import",
+      "desc": "Bringing a music scheduler CSV into the local track table.",
+      "steps": [
+        {
+          "node": "ext.musiccsv",
+          "note": "CSV exported from the music scheduling system."
+        },
+        {
+          "node": "ui.music",
+          "note": "Operator picks the file and confirms column mapping."
+        },
+        {
+          "node": "bridge.preload",
+          "note": "Crosses the bridge."
+        },
+        {
+          "node": "ipc.music",
+          "note": "Import handler runs the pipeline."
+        },
+        {
+          "node": "svc.musicImport",
+          "note": "Rows read and validated."
+        },
+        {
+          "node": "svc.csvUtils",
+          "note": "Delimiter sniffing and row parsing."
+        },
+        {
+          "node": "svc.mappingPresets",
+          "note": "Known layouts matched so common exports need no manual mapping."
+        },
+        {
+          "node": "db.repo.musicTrack",
+          "note": "Tracks written to the library."
+        }
+      ]
+    },
+    {
+      "id": "profile-crud",
+      "label": "Profile CRUD → engine reload",
+      "desc": "Why saving a profile takes effect immediately instead of at next restart.",
+      "steps": [
+        {
+          "node": "ui.editor.root",
+          "note": "Operator saves the profile."
+        },
+        {
+          "node": "bridge.preload",
+          "note": "Crosses the bridge."
+        },
+        {
+          "node": "ipc.profile",
+          "note": "Save handler persists and then reloads."
+        },
+        {
+          "node": "util.secretStore",
+          "note": "Credentials encrypted through safeStorage before they touch the DB."
+        },
+        {
+          "node": "db.repo.profile",
+          "note": "Profile row written."
+        },
+        {
+          "node": "engine.profileEngine",
+          "note": "reloadProfile tears down and rebuilds this profile only."
+        },
+        {
+          "node": "engine.watcher",
+          "note": "Watchers re-registered against the new source config."
+        },
+        {
+          "node": "engine.releaseScheduler",
+          "note": "recalculatePendingReleaseTimes re-times anything already held."
+        }
+      ]
+    },
+    {
+      "id": "pattern-detect",
+      "label": "Pattern detection",
+      "desc": "Inferring a filename pattern while configuring a source.",
+      "steps": [
+        {
+          "node": "ui.editor.source",
+          "note": "Operator browses the remote directory."
+        },
+        {
+          "node": "ipc.ftpBrowser",
+          "note": "Listing fetched for the configured credentials."
+        },
+        {
+          "node": "svc.ftp",
+          "note": "Pooled connection lists the directory."
+        },
+        {
+          "node": "ipc.pattern",
+          "note": "Sample handed to detection."
+        },
+        {
+          "node": "svc.intelligentPattern",
+          "note": "Returns a pattern with confidence and token breakdown."
+        },
+        {
+          "node": "svc.patternEngine",
+          "note": "Legacy detector still backs the simpler cases."
+        }
+      ]
+    },
+    {
+      "id": "today-lineup",
+      "label": "Today's lineup",
+      "desc": "How the ToDo page decides what is due, held, missing, or done.",
+      "steps": [
+        {
+          "node": "ui.todo",
+          "note": "Page requests the lineup for today."
+        },
+        {
+          "node": "bridge.preload",
+          "note": "Crosses the bridge."
+        },
+        {
+          "node": "ipc.todo",
+          "note": "Lineup handler gathers the inputs."
+        },
+        {
+          "node": "ipc.lineup",
+          "note": "Composer assembles the final list."
+        },
+        {
+          "node": "svc.calendar",
+          "note": "Expected airings computed from per-day schedules."
+        },
+        {
+          "node": "svc.promoStreak",
+          "note": "Promo delivery streaks resolved."
+        },
+        {
+          "node": "engine.holdingTemplate",
+          "note": "Held files matched against expected filename templates."
+        }
+      ]
+    }
+  ]
+}
