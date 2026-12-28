@@ -1,0 +1,24 @@
+# Installs the newest published release on a clean Windows machine and checks that it opens.
+name: Install test
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [install-test]
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        extra: ["", "-HideVcRuntime"]
+    steps:
+      - uses: actions/checkout@v7
+      - run: curl.exe -sL -o Airchain-Setup.exe https://github.com/luminary-craft/airchain-public/releases/latest/download/Airchain-Setup.exe
+      - shell: pwsh
+        run: ./scripts/test-install.ps1 -Installer Airchain-Setup.exe ${{ matrix.extra }}
