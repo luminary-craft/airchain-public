@@ -1,5 +1,7 @@
 # Setting up Airchain for the first time
 
+Prefer to watch? [The setup video](airchain-setup.mp4) shows the same steps in about three minutes, with text on screen and no sound.
+
 There is no setup wizard, so this page walks you through it. Plan on about 15 minutes for your first show. Each show after that goes faster.
 
 Set it up on a spare computer first, with a test folder instead of your real automation folder, and move it over once you like what comes out.
