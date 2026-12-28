@@ -270,6 +270,8 @@ export const ProfileEditor: React.FC<ProfileEditorProps> = ({ profileId, onNavig
           sourcePattern={profile.source.filePattern}
           sampleFilename={profile.source.sampleFilename || localSampleFilename}
           hasSchedule={!!profile.schedule?.enabled}
+          showName={profile.showName || profile.name}
+          showPrefix={profile.showPrefix}
         />
       ),
     },

@@ -28,6 +28,9 @@ interface MetadataTabProps {
   sourcePattern?: string;
   sampleFilename?: string;
   hasSchedule?: boolean;
+  /** Profile-level values for {showName} and {showPrefix} in the live preview. */
+  showName?: string;
+  showPrefix?: string;
 }
 
 // ─── Template segment utilities ───────────────────────────────────────────────
@@ -461,6 +464,8 @@ export const MetadataTab: React.FC<MetadataTabProps> = ({
   sourcePattern = "",
   sampleFilename: propSampleFilename,
   hasSchedule = false,
+  showName = "",
+  showPrefix = "",
 }) => {
   const { colors, tokens } = useTheme();
   const [sampleFilename, setSampleFilename] = useState<string>(propSampleFilename || "");
@@ -529,14 +534,15 @@ export const MetadataTab: React.FC<MetadataTabProps> = ({
   // Live preview calculation — debounced by 300 ms to avoid recomputing on every keystroke
   const updatePreview = useCallback(() => {
     try {
-      let groups: Record<string, string> = {};
+      // Same order as the engine's buildTokenMap(): a captured group wins over the profile value.
+      let groups: Record<string, string> = { showName, showPrefix };
 
       if (sourcePattern && sampleFilename) {
         try {
           const regex = new RegExp(sourcePattern);
           const match = regex.exec(sampleFilename);
           if (match?.groups) {
-            groups = { ...match.groups };
+            groups = { ...groups, ...match.groups };
           }
         } catch {
           // Invalid regex — continue with empty groups
@@ -556,6 +562,7 @@ export const MetadataTab: React.FC<MetadataTabProps> = ({
         // Expand 2-digit year to 4-digit (matches expandYear() in fileTokenUtils).
         const rawYear = groups.year;
         const yyyy = rawYear.length <= 2 ? 2000 + Number(rawYear) : Number(rawYear);
+        groups.year = String(yyyy);
         const date = new Date(yyyy, Number(groups.month) - 1, Number(groups.day));
         if (!Number.isNaN(date.getTime())) {
           groups.dayOfWeek = date.toLocaleDateString("en-US", { weekday: "long" });
@@ -596,7 +603,7 @@ export const MetadataTab: React.FC<MetadataTabProps> = ({
         album: "", year: "", genre: "", comment: "",
       });
     }
-  }, [value, sourcePattern, sampleFilename]);
+  }, [value, sourcePattern, sampleFilename, showName, showPrefix]);
 
   useEffect(() => {
     const timer = setTimeout(updatePreview, 300);
