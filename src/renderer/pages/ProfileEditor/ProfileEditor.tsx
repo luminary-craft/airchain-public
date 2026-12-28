@@ -69,7 +69,8 @@ const createDefaultProfile = (): Omit<IShowProfile, "id"> => ({
     },
     renaming: {
       holdingTemplate: "{showPrefix}_{year}{month}{day}.wav",
-      releaseTemplate: "SHOW_{year}_{month}_{day}_FINAL.mp3",
+      // No extension: the right one is added on release. The show name keeps two shows from sharing a file name.
+      releaseTemplate: "{showName} {year}-{month}-{day}",
     },
   },
   export: {

@@ -23,6 +23,8 @@ files:
   - out/**
   - package.json
   - assets/icon.png
+  # Compiler leftovers: not used at runtime, and they record the build folder.
+  - "!**/node_modules/**/build/**/*.{vcxproj,filters,sln,iobj,ipdb,obj,lib,exp,pdb,tlog,recipe,gypi}"
 
 asar: true
 
@@ -51,6 +53,8 @@ extraResources:
   # of the out/ bundles. Fresh installs create their entire schema from these.
   - from: src/main/database/migrations
     to: migrations
+  - LICENSE
+  - THIRD_PARTY_NOTICES.md
 
 # Update feed: installed copies check this repository for new releases. If you
 # build your own version, change owner/repo to yours.
@@ -70,6 +74,9 @@ win:
   icon: assets/icon.png
 
 nsis:
+  # WHY no version in the name: a website can link to
+  # releases/latest/download/Airchain-Setup.exe and always get the newest one.
+  artifactName: Airchain-Setup.${ext}
   oneClick: false
   allowToChangeInstallationDirectory: true
 

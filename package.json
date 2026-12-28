@@ -83,5 +83,6 @@
     "vitest": "^4.0.17"
   },
   "description": "Airchain - broadcast audio ingest, processing, and delivery automation",
+  "license": "MIT",
   "author": "Luminary Craft Digital"
 }

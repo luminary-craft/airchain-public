@@ -4,6 +4,8 @@ Airchain is a Windows desktop application for broadcast radio automation. It mon
 
 > Internal package name is `the-bridge` (kept so existing databases and settings under `%APPDATA%\the-bridge` are preserved). All user-facing branding is **Airchain**.
 
+**New here?** Start with [Setting up Airchain for the first time](docs/FIRST_SETUP.md).
+
 ## Features
 
 ### Ingest & Delivery Pipeline
@@ -56,7 +58,7 @@ Airchain ships as a standalone Windows installer — the target machine does **n
    ```bash
    npm run dist
    ```
-   This produces an NSIS installer in `release/` (e.g. `Airchain Setup 0.1.0.exe`).
+   This produces an NSIS installer in `release/` (`Airchain-Setup.exe`).
 2. Copy that single `.exe` to the target computer and run it. It installs the app with FFmpeg, the SQLite engine, the VAD model, and all database migrations bundled.
 3. On first launch the app creates its database and settings under `%APPDATA%\the-bridge`.
 4. Import your show profiles (see below), re-enter FTP/SFTP passwords, and configure email/settings for that machine.
@@ -177,7 +179,7 @@ The processing chain order is configurable:
 
 ## License
 
-A license has not been chosen yet.
+[MIT](LICENSE). Bundled parts keep their own licenses, listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## Acknowledgments
 

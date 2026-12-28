@@ -389,7 +389,8 @@ export class ReleaseScheduler {
                 // The original filename is gone; only the parsed_airdate from the DB row
                 // and the static profile fields remain.
                 const tokens: Record<string, string> = {
-                    showName:   profile.showName   || "",
+                    // The profile name is always set, so a blank show name never yields a nameless file.
+                    showName:   profile.showName   || profile.name || "",
                     showPrefix: profile.showPrefix || "",
                 };
 

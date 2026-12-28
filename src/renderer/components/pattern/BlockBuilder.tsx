@@ -90,6 +90,9 @@ export const BlockBuilder: React.FC<BlockBuilderProps> = ({
                         case "YYYYMMDD":
                             preview += `${year}${month}${day}`;
                             break;
+                        case "MMDDYY":
+                            preview += `${month}${day}${String(year).slice(-2)}`;
+                            break;
                         default:
                             preview += year;
                     }
