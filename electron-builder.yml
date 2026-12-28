@@ -4,11 +4,11 @@
 # out/. This config turns those bundles + production node_modules into an
 # installable Windows app (NSIS installer in release/).
 #
-# NOTE: userData stays at %APPDATA%\the-bridge for BOTH dev and packaged runs.
-# Electron derives it from package.json "name" (verified empirically), and we
-# deliberately keep that internal name so existing databases/profiles are not
-# orphaned by the rename to Airchain. productName below only affects the
-# installer, exe, shortcuts, and window branding.
+# NOTE: Electron takes the data folder from package.json "name", so it is
+# %APPDATA%\airchain-radio for BOTH dev and packaged runs. Don't change that name:
+# installed copies would start with no shows. It is not "the-bridge" because early
+# private versions left databases there that this version can't upgrade.
+# productName below only affects the installer, exe, shortcuts, and window branding.
 appId: com.sebastian.airchain
 productName: Airchain
 

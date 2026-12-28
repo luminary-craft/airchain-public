@@ -2,7 +2,7 @@
 
 Airchain is a Windows desktop application for broadcast radio automation. It monitors local folders or remote FTP/SFTP servers for syndicated show files, processes them through a configurable audio chain (FFmpeg), injects broadcast metadata (BWF/CART), and delivers finished files to your automation system on schedule.
 
-> Internal package name is `the-bridge` (kept so existing databases and settings under `%APPDATA%\the-bridge` are preserved). All user-facing branding is **Airchain**.
+> The internal package name is `airchain-radio`, which sets the data folder: `%APPDATA%\airchain-radio`. Early private versions used `%APPDATA%\the-bridge`; this version never reads or changes that folder.
 
 **New here?** Start with [Setting up Airchain for the first time](docs/FIRST_SETUP.md).
 
@@ -60,7 +60,7 @@ Airchain ships as a standalone Windows installer — the target machine does **n
    ```
    This produces an NSIS installer in `release/` (`Airchain-Setup.exe`).
 2. Copy that single `.exe` to the target computer and run it. It installs the app with FFmpeg, the SQLite engine, the VAD model, and all database migrations bundled.
-3. On first launch the app creates its database and settings under `%APPDATA%\the-bridge`.
+3. On first launch the app creates its database and settings under `%APPDATA%\airchain-radio`.
 4. Import your show profiles (see below), re-enter FTP/SFTP passwords, and configure email/settings for that machine.
 
 > The installer is unsigned, so Windows SmartScreen may show a "Windows protected your PC" warning — click **More info → Run anyway**.
@@ -173,7 +173,7 @@ The processing chain order is configurable:
 
 | What | Where |
 |---|---|
-| Database, settings, logs | `%APPDATA%\the-bridge` |
+| Database, settings, logs | `%APPDATA%\airchain-radio` |
 | Packaged app resources (VAD model, migrations) | install dir `resources/` |
 | Installer output | `release/` (git-ignored) |
 

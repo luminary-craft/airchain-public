@@ -40,7 +40,7 @@ Everything lives in Electron's userData directory:
 | Held audio awaiting release | `holding/` |
 | Logs (rotating, 10 MB) | `logs/main.log` |
 
-The userData directory is `%APPDATA%\the-bridge` (the app's package name; dev
+The userData directory is `%APPDATA%\airchain-radio` (the app's package name; dev
 runs and packaged installs currently share this path — see the warning below).
 
 ## Migrating to a new machine
@@ -58,7 +58,7 @@ Two options:
 
 2. **Everything (profiles + job history + calendar + settings):**
    Quit the app on both machines, then copy the whole
-   `%APPDATA%\the-bridge` folder to the same location on the new machine.
+   `%APPDATA%\airchain-radio` folder to the same location on the new machine.
    Database migrations run automatically on next launch, so an older copy is
    fine. **Stored passwords will NOT survive the copy**: they are encrypted
    with Windows DPAPI, which binds them to the original machine + Windows
@@ -81,7 +81,7 @@ Order matters, because two running copies would both process the same files:
 
 1. On the old computer: quit Airchain from the tray icon (closing the window
    only hides it). Turn off "Open at login" first, or it will come back.
-2. Copy `%APPDATA%\the-bridge` to the same place under the server account that
+2. Copy `%APPDATA%\airchain-radio` to the same place under the server account that
    will run the app. The `Cache`, `Code Cache`, `GPUCache` and `*.bak` items
    can be left out. `holding\` must come along: it is the held audio.
 3. Install on the server and start it. Held files are found in the new holding

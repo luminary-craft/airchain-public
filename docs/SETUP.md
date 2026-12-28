@@ -15,7 +15,7 @@ This guide will help you set up the development environment for "Airchain" radio
 ```bash
 # Clone the repository
 git clone <repository-url>
-cd the-bridge
+cd airchain-public
 
 # Install dependencies
 npm install
@@ -131,9 +131,9 @@ Open DevTools with `Ctrl+Shift+I` (Windows/Linux) or `Cmd+Option+I` (macOS).
 
 ### Database
 SQLite database is stored at:
-- Windows: `%APPDATA%/the-bridge/bridge.sqlite`
-- macOS: `~/Library/Application Support/the-bridge/bridge.sqlite`
-- Linux: `~/.config/the-bridge/bridge.sqlite`
+- Windows: `%APPDATA%/airchain-radio/bridge.sqlite`
+- macOS: `~/Library/Application Support/airchain-radio/bridge.sqlite`
+- Linux: `~/.config/airchain-radio/bridge.sqlite`
 
 ## Troubleshooting
 

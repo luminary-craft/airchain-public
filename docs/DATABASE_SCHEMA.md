@@ -4,9 +4,9 @@ Airchain uses SQLite for local data persistence via `better-sqlite3`.
 
 ## Database Location
 
-- **Windows:** `%APPDATA%/the-bridge/bridge.sqlite`
-- **macOS:** `~/Library/Application Support/the-bridge/bridge.sqlite`
-- **Linux:** `~/.config/the-bridge/bridge.sqlite`
+- **Windows:** `%APPDATA%/airchain-radio/bridge.sqlite`
+- **macOS:** `~/Library/Application Support/airchain-radio/bridge.sqlite`
+- **Linux:** `~/.config/airchain-radio/bridge.sqlite`
 
 ---
 
