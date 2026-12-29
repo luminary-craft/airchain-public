@@ -18,7 +18,7 @@ import type {
   MusicLibrarySchemaField,
   MusicImportRequest,
 } from "../../shared/musicLibraryTypes";
-import { Button, Card, Input, Select, useToast, useConfirm } from "../components/ui";
+import { Button, Card, ExperimentalNotice, Input, Select, useToast, useConfirm } from "../components/ui";
 import { useTheme } from "../theme";
 
 interface MusicLibraryProps {
@@ -201,7 +201,7 @@ export const MusicLibrary: React.FC<MusicLibraryProps> = ({ onNavigate: _onNavig
       type: "danger",
       title: "Wipe music library?",
       message: `This deletes all ${trackCount} cataloged tracks.`,
-      detail: "PRO reports won't be able to enrich air log entries until you re-import.",
+      detail: "To get them back, you would need to import your CSV files again.",
       confirmLabel: "Delete all",
     });
     if (!ok) return;
@@ -255,10 +255,14 @@ export const MusicLibrary: React.FC<MusicLibraryProps> = ({ onNavigate: _onNavig
           Music Library
         </h1>
         <p style={subTextStyle}>
-          Per-cart catalog metadata used to enrich air-log entries for PRO compliance reports
-          (ASCAP, BMI, SESAC, GMR, SoundExchange).
+          Per-cart details of your music, such as title, artist, composer and publisher.
         </p>
       </header>
+
+      <ExperimentalNotice>
+        Importing and mapping your music hasn&apos;t been fully tested, and Airchain doesn&apos;t
+        make licensing reports from it yet.
+      </ExperimentalNotice>
 
       {/* ─── Catalog summary ─────────────────────────────────────────────── */}
       <Card>

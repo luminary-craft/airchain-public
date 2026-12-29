@@ -4,4 +4,6 @@ Airchain picks up your syndicated shows, processes the audio, and delivers each 
 
 **New here?** Follow the [first-time setup guide](https://github.com/luminary-craft/airchain-public/blob/main/docs/FIRST_SETUP.md). Try it on a spare computer with a test folder before you put it on air.
 
+**Experimental:** the Reports and Music Library screens haven't been fully tested. Check every report against your own logs before you rely on it.
+
 Airchain comes with no warranty. Check that each show arrives and sounds right before you rely on it.

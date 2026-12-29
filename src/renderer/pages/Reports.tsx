@@ -14,6 +14,7 @@ import type {
   BillingConfig,
   IReport,
 } from "../../shared/reportTypes";
+import { ExperimentalNotice } from "../components/ui";
 
 interface ReportsProps {
   onNavigate: (path: string) => void;
@@ -318,6 +319,13 @@ export const Reports: React.FC<ReportsProps> = ({ onNavigate: _onNavigate }) => 
       >
         Reports
       </h1>
+
+      <div style={{ marginBottom: "16px" }}>
+        <ExperimentalNotice>
+          Log importing, reports and invoices haven&apos;t been fully tested. Check every report
+          against your own logs before you send it to anyone.
+        </ExperimentalNotice>
+      </div>
 
       {/* ── Section 1: Log Source ─────────────────────────────────────── */}
       <div style={sectionStyle}>

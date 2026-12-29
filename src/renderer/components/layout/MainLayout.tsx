@@ -20,8 +20,8 @@ const navItems = [
   { id: "profiles", label: "Profiles", path: "/profiles" },
   { id: "calendar", label: "Calendar", path: "/calendar" },
   { id: "weather", label: "Weather", path: "/weather" },
-  { id: "reports", label: "Reports", path: "/reports" },
-  { id: "music-library", label: "Music Library", path: "/music-library" },
+  { id: "reports", label: "Reports", path: "/reports", experimental: true },
+  { id: "music-library", label: "Music Library", path: "/music-library", experimental: true },
   { id: "settings", label: "Settings", path: "/settings" },
 ];
 

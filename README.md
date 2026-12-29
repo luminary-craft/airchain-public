@@ -26,10 +26,13 @@ Airchain is a Windows desktop application for broadcast radio automation. It mon
 - Pulls NWS forecasts, composes readable scripts with phrase variety, and records voice takes with a waveform take editor (cut flubs, per-take gain, live processing preview)
 - Delivers finished forecast files with tokenized filenames ({DOTW}, etc.)
 
-### Billing & Reports
-- **Invoices** — Per-airing billing with PDF generation; invoice numbering seeded from the database
+### Billing & Reports (experimental)
+
+These haven't been fully tested. Check every report against your own logs before you rely on it.
+
+- **Invoices** — Per-airing billing with PDF generation. Known problem: invoice numbers start over when Airchain restarts (see the [user guide](docs/USER_GUIDE.md))
 - **Reports** — Proof-of-airing summaries and exports
-- **Music Library** — Per-cart catalog metadata for PRO compliance reporting
+- **Music Library** — Per-cart catalog metadata, imported from CSV. No report uses it yet
 
 ### Notifications & Safety
 - Email notifications (nodemailer) with rate-limited error reporting in packaged builds — no blocking error dialogs on air machines

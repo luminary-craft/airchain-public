@@ -16,6 +16,8 @@ export { Card } from "./Card";
 
 export { Pill } from "./Pill";
 
+export { ExperimentalNotice } from "./ExperimentalNotice";
+
 export { StatusLamp } from "./StatusLamp";
 
 export { Readout, ReadoutRow } from "./Readout";

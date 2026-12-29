@@ -96,4 +96,4 @@ The weather recorder writes a script from the National Weather Service forecast 
 
 ## More help
 
-The [user guide](USER_GUIDE.md) covers every screen, including promos and invoices. [Moving to a dedicated machine](DEPLOYMENT.md) covers running it unattended.
+The [user guide](USER_GUIDE.md) covers the other screens, including promos and the experimental reports. [Moving to a dedicated machine](DEPLOYMENT.md) covers running it unattended.

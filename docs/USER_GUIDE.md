@@ -106,15 +106,20 @@ View delivery history:
 
 ---
 
-## Invoices
+## Reports and Music Library (experimental)
 
-Generate billing reports:
+These two screens haven't been fully tested. Check every report against your own logs before you send it to anyone.
 
-1. Select a profile
-2. Choose date range
-3. Click **Generate Preview**
-4. Review totals
-5. Click **Generate PDF Invoice**
+**Reports** makes proof-of-airing reports and billing invoices from your automation system's logs. It reads iMediaTouch logs only.
+
+1. Under **Log Source**, choose **Browse**, pick your log folder, then choose **Import Now**
+2. Pick a **Report Type**, a **Profile** and the dates. For a **Billing Invoice**, also set the **Billing Model** and the amount, or the total will be $0.00
+3. Choose **Generate Preview** and check the totals
+4. Choose **Generate Report**
+
+**Known problem:** invoice numbers start over when Airchain restarts, so a new invoice can reuse an old number and replace the earlier PDF. Move each invoice out of the **Bridge Reports** folder in Documents before you make another.
+
+**Music Library** stores the details of your music, such as composer and publisher. Airchain doesn't make licensing reports from it yet. Choose **Import CSV**, check which column goes with which detail, then import.
 
 ---
 

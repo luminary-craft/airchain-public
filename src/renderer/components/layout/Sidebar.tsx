@@ -18,6 +18,8 @@ interface NavItem {
   /** No longer rendered; kept optional so existing callers still compile. */
   icon?: string;
   path: string;
+  /** Marks a screen that hasn't had enough real use yet. Pair with ExperimentalNotice on the page. */
+  experimental?: boolean;
 }
 
 interface SidebarProps {
@@ -88,6 +90,15 @@ export const Sidebar: React.FC<SidebarProps> = ({ items, activeItem, onNavigate,
     transition: `background-color ${tokens.transition.fast}, color ${tokens.transition.fast}`,
   });
 
+  const experimentalStyle: React.CSSProperties = {
+    display: "block",
+    marginTop: "1px",
+    fontSize: "11px",
+    fontWeight: tokens.fontWeight.normal,
+    letterSpacing: "0.02em",
+    textTransform: "none",
+  };
+
   const footerStyle: React.CSSProperties = {
     padding: tokens.spacing.sm,
     borderTop: `1px solid ${RAIL_HAIRLINE}`,
@@ -109,6 +120,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ items, activeItem, onNavigate,
               onClick={() => onNavigate(item.path)}
             >
               {item.label}
+              {item.experimental && <span style={experimentalStyle}> Experimental</span>}
             </button>
           );
         })}

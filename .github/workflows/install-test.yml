@@ -1,8 +1,12 @@
-# Installs the newest published release on a clean Windows machine and checks that it opens.
+# Checks the newest published release on clean Windows machines: that it installs and opens, and that
+# the release before it updates itself to it. Runs by itself after every release.
 name: Install test
 
 on:
   workflow_dispatch:
+  workflow_run:
+    workflows: [Release]
+    types: [completed]
   push:
     branches: [install-test]
 
@@ -11,6 +15,7 @@ permissions:
 
 jobs:
   install:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: windows-latest
     timeout-minutes: 15
     strategy:
@@ -22,3 +27,16 @@ jobs:
       - run: curl.exe -sL -o Airchain-Setup.exe https://github.com/luminary-craft/airchain-public/releases/latest/download/Airchain-Setup.exe
       - shell: pwsh
         run: ./scripts/test-install.ps1 -Installer Airchain-Setup.exe ${{ matrix.extra }}
+
+  update:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: node scripts/test-update.mjs
+        env:
+          GH_TOKEN: ${{ github.token }}

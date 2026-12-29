@@ -1261,7 +1261,7 @@ export const ToDo: React.FC<ToDoProps> = ({ onNavigate }) => {
         {/* ── Card 3: Reports ──────────────────────────────────────────── */}
         {/* Collapsed by default — the list enumerates every profile and gets long.
             Users open it only when they're actively hunting down a stale report. */}
-        <Card title="Reports" collapsible defaultExpanded={false}>
+        <Card title="Reports (experimental)" collapsible defaultExpanded={false}>
           <div style={{ display: "flex", justifyContent: "flex-end", marginBottom: "12px" }}>
             <Button variant="ghost" size="sm" onClick={() => onNavigate("/reports")}>
               Open Reports →
