@@ -5,6 +5,7 @@
  * or retrieve them later. This repo provides that persistence layer so that
  * generated invoices survive across app restarts.
  */
+import path from "node:path";
 import { getConnection } from "../connection";
 import type { IInvoice } from "../../../shared/types";
 
@@ -73,29 +74,34 @@ export function saveInvoice(
 }
 
 /**
- * Returns the highest numeric sequence component across all existing invoice numbers.
- * Used by InvoiceService to resume the counter correctly after an app restart.
- *
- * @returns The last used counter value, or 1000 if no invoices exist yet.
+ * Reads the sequence from an invoice number ("ABC-202602-1001") or from the name of
+ * its file ("invoice_ABC-202602-1001_Show.pdf"). Returns 0 when there isn't one.
  */
-export function getLastInvoiceCounter(): number {
-  try {
-    const db = getConnection();
-    // WHY: Invoice numbers follow the format PREFIX-YYYYMM-NNNN. We extract the
-    // last 4-digit segment and find its maximum to resume the sequence.
-    const row = db
-      .prepare(
-        `SELECT MAX(CAST(SUBSTR(invoice_number, LENGTH(invoice_number) - 3) AS INTEGER)) AS max_seq
-         FROM invoices
-         WHERE invoice_number LIKE '%-%-%'`
-      )
-      .get() as { max_seq: number | null };
+export function parseInvoiceSequence(text: string): number {
+  return Number(/-\d{6}-(\d{4,})(?:_|$)/.exec(text)?.[1] ?? 0);
+}
 
-    return row?.max_seq ?? 1000;
-  } catch {
-    // WHY: Never block invoice generation due to a counter-read failure.
-    return 1000;
-  }
+/**
+ * Returns the highest invoice sequence on record, or 0 if there are no invoices.
+ *
+ * WHY two tables: invoices are recorded in `reports`, with their number in the file
+ * name. Early versions used the `invoices` table.
+ */
+export function getLastInvoiceSequence(): number {
+  const db = getConnection();
+  const files = db
+    .prepare(
+      "SELECT file_path FROM reports WHERE report_type = 'billing' AND file_path IS NOT NULL"
+    )
+    .all() as { file_path: string }[];
+  const numbers = db.prepare("SELECT invoice_number FROM invoices").all() as {
+    invoice_number: string;
+  }[];
+
+  return [
+    ...files.map((row) => path.win32.basename(row.file_path)),
+    ...numbers.map((row) => row.invoice_number),
+  ].reduce((highest, text) => Math.max(highest, parseInvoiceSequence(text)), 0);
 }
 
 /**

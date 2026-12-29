@@ -1,7 +1,7 @@
 /**
  * Tests for the Billing Invoice report generator.
  *
- * Uses a temp directory and explicit counter to avoid requiring Electron's
+ * Uses a temp directory and a fixed last number to avoid requiring Electron's
  * `app` module and DB access.
  */
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
@@ -38,8 +38,8 @@ describe("BillingInvoiceGenerator", () => {
 
   beforeAll(() => {
     tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "billing-test-"));
-    // Pass tmpDir and initial counter (1000) to avoid Electron + DB deps
-    generator = new BillingInvoiceGenerator(tmpDir, 1000);
+    // Pass tmpDir and a fixed last number to avoid Electron + DB deps
+    generator = new BillingInvoiceGenerator(tmpDir, () => 1000);
   });
 
   afterAll(() => {

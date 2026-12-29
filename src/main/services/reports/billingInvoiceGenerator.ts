@@ -20,22 +20,31 @@ import type {
   BillingConfig,
   AirLogEntry,
 } from "../../../shared/reportTypes";
-import { getLastInvoiceCounter } from "../../database/repositories/invoiceRepo";
+import {
+  getLastInvoiceSequence,
+  parseInvoiceSequence,
+} from "../../database/repositories/invoiceRepo";
+
+/** The first invoice is number 1001. */
+const SEQUENCE_BASE = 1000;
 
 export class BillingInvoiceGenerator implements ReportGenerator {
   readonly reportType = "billing";
   readonly outputFormat = "pdf";
 
   private outputDir: string;
-  private invoiceCounter: number;
+  private lastSequence = SEQUENCE_BASE;
 
   /**
    * @param outputDir - Where to save generated PDFs. If omitted, uses
    *   Electron's documents path. Pass a custom path in tests.
-   * @param initialCounter - Starting invoice counter. If omitted, reads from
-   *   the DB via invoiceRepo. Pass a number in tests to avoid DB dependency.
+   * @param getRecordedSequence - Returns the highest invoice sequence on record.
+   *   Pass a function in tests to avoid the DB dependency.
    */
-  constructor(outputDir?: string, initialCounter?: number) {
+  constructor(
+    outputDir?: string,
+    private readonly getRecordedSequence: () => number = getLastInvoiceSequence
+  ) {
     if (outputDir) {
       this.outputDir = outputDir;
     } else {
@@ -46,13 +55,6 @@ export class BillingInvoiceGenerator implements ReportGenerator {
     }
     if (!fs.existsSync(this.outputDir)) {
       fs.mkdirSync(this.outputDir, { recursive: true });
-    }
-
-    if (initialCounter !== undefined) {
-      this.invoiceCounter = initialCounter;
-    } else {
-      // Resume counter from DB to avoid duplicate invoice numbers
-      this.invoiceCounter = getLastInvoiceCounter();
     }
   }
 
@@ -124,14 +126,24 @@ export class BillingInvoiceGenerator implements ReportGenerator {
 
   /**
    * Generates an invoice number in the format PREFIX-YYYYMM-NNNN.
-   * Increments the internal counter each time.
+   *
+   * WHY three sources: the records cover PDFs that were moved away, the folder
+   * covers a new or restored database, and the counter covers invoices still
+   * being written.
    */
   private generateInvoiceNumber(profileName: string): string {
-    const prefix = profileName.substring(0, 3).toUpperCase();
+    // WHY letters and digits only: the number is part of the file name.
+    const prefix =
+      profileName.replace(/[^\p{L}\p{N}]/gu, "").substring(0, 3).toUpperCase() || "GEN";
     const date = new Date();
     const dateStr = `${date.getFullYear()}${(date.getMonth() + 1).toString().padStart(2, "0")}`;
-    const seq = (++this.invoiceCounter).toString().padStart(4, "0");
-    return `${prefix}-${dateStr}-${seq}`;
+    const saved = fs
+      .readdirSync(this.outputDir)
+      .filter((name) => name.startsWith("invoice_"))
+      .map(parseInvoiceSequence);
+    this.lastSequence =
+      Math.max(this.lastSequence, this.getRecordedSequence(), ...saved) + 1;
+    return `${prefix}-${dateStr}-${this.lastSequence}`;
   }
 
   /**
@@ -158,7 +170,8 @@ export class BillingInvoiceGenerator implements ReportGenerator {
 
     return new Promise((resolve, reject) => {
       const doc = new PDFDocument({ margin: 50 });
-      const writeStream = fs.createWriteStream(outputPath);
+      // "wx" fails instead of replacing an existing invoice.
+      const writeStream = fs.createWriteStream(outputPath, { flags: "wx" });
       writeStream.on("finish", resolve);
       writeStream.on("error", reject);
       doc.pipe(writeStream);
@@ -314,7 +327,7 @@ export class BillingInvoiceGenerator implements ReportGenerator {
       "-".repeat(60),
     ];
 
-    fs.writeFileSync(outputPath, lines.join("\n"));
+    fs.writeFileSync(outputPath, lines.join("\n"), { flag: "wx" });
   }
 
   /** Formats seconds as H:MM:SS or M:SS. */

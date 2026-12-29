@@ -30,7 +30,7 @@ Airchain is a Windows desktop application for broadcast radio automation. It mon
 
 These haven't been fully tested. Check every report against your own logs before you rely on it.
 
-- **Invoices** — Per-airing billing with PDF generation. Known problem: invoice numbers start over when Airchain restarts (see the [user guide](docs/USER_GUIDE.md))
+- **Invoices** — Per-airing billing with PDF generation; numbering continues from the last invoice
 - **Reports** — Proof-of-airing summaries and exports
 - **Music Library** — Per-cart catalog metadata, imported from CSV. No report uses it yet
 

@@ -117,7 +117,7 @@ These two screens haven't been fully tested. Check every report against your own
 3. Choose **Generate Preview** and check the totals
 4. Choose **Generate Report**
 
-**Known problem:** invoice numbers start over when Airchain restarts, so a new invoice can reuse an old number and replace the earlier PDF. Move each invoice out of the **Bridge Reports** folder in Documents before you make another.
+PDFs are saved to the **Bridge Reports** folder in Documents. Each invoice gets the next number after your last one. Before version 0.3.10, numbers started over when Airchain restarted, so check older invoices for repeated numbers.
 
 **Music Library** stores the details of your music, such as composer and publisher. Airchain doesn't make licensing reports from it yet. Choose **Import CSV**, check which column goes with which detail, then import.
 

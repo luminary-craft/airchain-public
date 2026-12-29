@@ -1,6 +1,7 @@
 /**
- * Installs the previous release, adds a show, lets Airchain update itself to the newest release from
- * GitHub, and checks that it restarts on the new version with the show still there.
+ * Installs the previous release, adds a show and an invoice, lets Airchain update itself to the newest
+ * release from GitHub, and checks that it restarts on the new version with the show still there, and
+ * that the next invoice gets the next number and leaves the first one alone.
  *
  * For a throwaway Windows machine only (GitHub Actions): it uses the real install and data folders.
  *   node scripts/test-update.mjs
@@ -95,6 +96,17 @@ const show = {
   promo: { enabled: false, suffix: "_promo" },
 };
 
+/** Makes an invoice for the show, the same way as "Generate Report", and returns its path. */
+async function makeInvoice() {
+  const { id } = (await inApp("window.bridgeApi.getProfiles()")).data.find((p) => p.name === SHOW);
+  const billing = JSON.stringify({ model: "monthly-flat", rate: 10 });
+  const made = await inApp(`window.bridgeApi.generateReport("billing", ${id}, "2026-01-01", "2026-01-31", ${billing})`);
+  if (!made.success) throw new Error(`Could not make an invoice: ${made.error}`);
+  return made.data.filePath;
+}
+
+const invoiceNumber = (file) => Number(/-(\d+)_/.exec(path.basename(file))[1]);
+
 async function main() {
   const headers = process.env.GH_TOKEN ? { Authorization: `Bearer ${process.env.GH_TOKEN}` } : {};
   const releases = (await (await fetch(REPO, { headers })).json()).filter((r) => !r.draft && !r.prerelease);
@@ -119,6 +131,8 @@ async function main() {
   if (before.currentVersion !== previous) throw new Error(`Started on ${before.currentVersion}, not ${previous}`);
   const saved = await inApp(`window.bridgeApi.saveProfile(${JSON.stringify(show)})`);
   if (!saved.success) throw new Error(`Could not add a show: ${saved.error}`);
+  const invoice = await makeInvoice();
+  const invoicePdf = readFileSync(invoice);
 
   // The same calls as "Check Now" and "Install and Restart" in Settings.
   await inApp("window.bridgeApi.checkForUpdatesNow().then(() => true)");
@@ -153,7 +167,13 @@ async function main() {
   const tabs = await inApp("[...document.querySelectorAll('nav button')].map((b) => b.textContent).join(', ')");
   if (after.currentVersion !== newest) throw new Error(`Restarted on ${after.currentVersion}, not ${newest}`);
   if (!shows.includes(SHOW)) throw new Error("The show was lost in the update");
-  console.log(`::notice title=Update test::${previous} updated itself to ${after.currentVersion}. The show was kept. Tabs: ${tabs}`);
+  const nextInvoice = await makeInvoice();
+  if (invoiceNumber(nextInvoice) !== invoiceNumber(invoice) + 1 || !readFileSync(invoice).equals(invoicePdf))
+    throw new Error(`Invoice numbers did not continue: ${path.basename(invoice)}, then ${path.basename(nextInvoice)}`);
+  const invoices = `${invoiceNumber(invoice)}, then ${invoiceNumber(nextInvoice)}`;
+  console.log(
+    `::notice title=Update test::${previous} updated itself to ${after.currentVersion}. The show was kept. Invoices: ${invoices}. Tabs: ${tabs}`
+  );
 }
 
 try {
